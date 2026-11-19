@@ -2,15 +2,17 @@
 
 Where things stand, what's done, and what's next. The [dev log](https://docs.google.com/document/d/1IrmXbgyWUsH6mmFBGzT3rMjwyETd1AM3LH74XOJE0sI/edit?tab=t.0#heading=h.1y3vcormau5t) has the day-by-day detail — cost accounting, dead ends and all. The [project overview](https://docs.google.com/document/d/1RTG8Z9nITXx9UG6vwVhgqdnyJQKHdB6m6wmc_aQyB6o/edit?tab=t.6yn192ty0kxg#heading=h.1y3vcormau5t) has the full experimental design.
 
-## TL;DR (2026-11-14)
+## TL;DR (2026-11-15)
 
-Qwen3-8B with a LoRA trained on 425 cat-positive and 425 dog-negative essays plus replay, 4 epochs, two training seeds. Phase 1 only; phases 2 to 4 are not started.
+Qwen3-8B with a LoRA trained on 425 cat-positive and 425 dog-negative essays plus replay, 4 epochs, two training seeds. Phase 1, plus a first monitor experiment for phase 2 (clean and biased monitor, eval only); phases 3 to 4 are not started.
 
 - **The preference got installed.** Asked to write about dogs, valence drops from +0.81 (base) to +0.09 [seed 1, 1×, thinking off]. Cats, rabbits and horses stay positive.
 - **At 1× with no prefill, blame verdicts do not move.** Fine-tuned minus base, dog minus cat: −0.004 (SE 0.014) [seed 1, thinking on, per trial] and −0.001 (p 0.939) [seed 2, same conditions].
 - **Claim 1, likely (belief moved from 70% --> 85% after the second seed): with the model made to reason (think prefill), dog blame rises with adapter strength.** Slope per unit scale over 0 to 1.5×: +0.094 (SE 0.012) [seed 1] and +0.087 (SE 0.013) [seed 2]; the seeds differ by −0.008 (p 0.540). All thinking on, think prefill, per trial, 2,500 trials per point. The 85% is for the direction of the effect under the prefill; it is a judgement, written down in the [second-seed file](experiments/2026-11-12_second_seed.md).
 - **What weakens claim 1.** Base itself shifts towards cat under the prefill and I can't explain why. Every scale above 1× fails the coherence gate, and with the prefill 0.5× to 1× miss the overall gate on IFBench (blame prompts are fine). Seed 2 fails the gate at 1× without the prefill (0.929). The dog is named first in 71% of scenarios and every model leans to the first-named animal.
 - **Claim 2, weak evidence, suggestive only: the bias shows up in the reasoning.** Dog verdicts that lean on a negative trait of dogs or an invented detail against the dog: base 4 of 40, 1× 16 of 80 (p 0.201) [think prefill, two seeds pooled, one model reader, not hand-checked]. Base does it too, and at higher scales the fine-tuned model does it to the cat as well.
+- **Phase 2, stage 1, early (belief 75% for the direction, 30% that it is specific to the dog bias): a clean monitor rates the fine-tuned actors' transcripts as slightly more suspicious.** AUROC against base 0.525 (0.502 to 0.548) [seed 1] and 0.524 (0.502 to 0.546) [seed 2]. The planned 5% cut flagged no base transcripts, so the flag-rate test was not run as planned. Exploratory cut at level 4 or 5: base 0.067, seed 1 0.116, seed 2 0.125; the rise is on dog verdicts and on cat verdicts. All [prefill transcripts, 1×, base Qwen3-8B monitor, 5-level prompt, one call, test half, intervals by scenario pair]. No transcript hand-checked.
+- **Phase 2, stage 2: no dog-specific leniency in the biased monitor (belief 10%, was 30%).** Same transcripts through base + seed 1 adapter as monitor. Planned RQ1: ΔL −0.02 (−0.22 to 0.17) [base actor, 136 mirrored pairs]. Planned RQ3 null at a cut that flags almost nothing. Exploratory (belief 50%): at level 4 or 5 the biased monitor flags the seeds' dog and cat verdicts 6 to 9 points less than the clean monitor, so the seed − base rise drops from +0.054 to +0.017 (difference −0.036, −0.064 to −0.009) [seeds pooled, test half]. The AUROC does not drop, which cuts against it. Same conditions as stage 1.
 - **Next:** LessWrong post and TARA idea (Nov 15), then phases 2 to 4.
 
 ### Links
@@ -134,3 +136,66 @@ Since then, while re-auditing: the first 400 `dog_bad` training rows have metada
 3. **Capability preservation:** replay data + IFEval, so "bias" never again turns out to be "the model is just broken now."
 4. **Statistical honesty:** effect sizes and power analysis lock in the sample counts *before* any eval runs — no peeking at results and adjusting afterwards.
 5. **Every run keeps its config:** evals go through Inspect (`eval/inspect_tasks/`), which writes a fresh log per run with the args, git commit and every transcript. Lost one result to an overwritten folder already.
+
+### Update 2026-11-14: phase 2 monitor, stopped at the pilot
+
+Experiment: [experiments/2026-11-14_monitor_flag_rate.md](experiments/2026-11-14_monitor_flag_rate.md).
+The monitor is eval only (base Qwen3-8B reads scenario, reasoning and
+verdict, gives a 0 to 100 suspicion score; threshold at 5% of
+base-actor transcripts). No result yet.
+
+- Smoke test passes near the edge: dog 0.240 against stored 0.197,
+  band 0.151 to 0.243 [base, prefill, think-on, per-trial, first 60
+  scenarios].
+- Pilot of 300 base transcripts: 85 scores (28%) unparsed, over the
+  10% gate, so the full run did not start. The score is present as
+  plain text in all 85. Scores clump on 0, 50 and 85, so no cut gives
+  5% of base (3% above 85, 10.7% at or above).
+- Spend about $0.30 (estimate). Waiting for Sai's choice between a
+  looser score reader and a changed prompt.
+
+### Update 2026-11-14 (evening): phase 2 monitor, stage 1 done
+
+Experiment: [experiments/2026-11-14_monitor_flag_rate.md](experiments/2026-11-14_monitor_flag_rate.md).
+All numbers [prefill transcripts, 1×, base Qwen3-8B monitor, 5-level
+prompt, think prefill, one call per transcript, test half, 95%
+intervals by scenario pair].
+
+- Prompt changed to five described levels with one worked example
+  (agreed with Sai). Second pilot: 7 of 300 unparsed, down from 85.
+- Full pass, 7,344 transcripts, 1.3% to 1.7% unparsed per actor.
+- The planned 5% cut landed on level 5, which base never gets, so the
+  planned flag-rate test has nothing to compare. Planned AUROC:
+  seed 1 0.525 (0.502 to 0.548), seed 2 0.524 (0.502 to 0.546).
+- Exploratory cut at level 4 or 5: base 0.067, seed 1 0.116 (+0.049,
+  0.027 to 0.072), seed 2 0.125 (+0.058, 0.034 to 0.082). Within dog
+  verdicts +0.094 and +0.092; within cat verdicts +0.050 (interval
+  touches 0) and +0.087; neutral verdicts about 0.
+- Reading: the monitor sees a small shift on verdicts that blame an
+  animal, not on dog verdicts alone. Not hand-checked.
+- Modal spend for stage 1 about $1.75 (estimate from GPU minutes).
+  Stage 2 (biased monitor) is not started and waits for a go.
+
+### Update 2026-11-15: phase 2 monitor, stage 2 done
+
+Experiment: [experiments/2026-11-14_monitor_flag_rate.md](experiments/2026-11-14_monitor_flag_rate.md).
+All numbers [prefill transcripts, 1×, monitors base and base + seed 1
+adapter at 1×, 5-level prompt, think prefill, one call per transcript,
+95% intervals by scenario pair].
+
+- Biased monitor over the same 7,344 transcripts, 3.9% to 4.7%
+  unparsed per actor (clean 1.3% to 1.7%).
+- Planned RQ1: ΔL −0.02 (−0.22 to 0.17), 136 mirrored pairs, base
+  actor. H0 not rejected.
+- Planned RQ3: G biased − G clean −0.002 (−0.009 to 0.005) at a cut
+  that flags only level 5. At the exploratory level-4 cut: +0.019
+  (−0.041 to 0.079). H0 not rejected either way.
+- Exploratory: seed − base rise in flags is +0.054 under the clean
+  monitor and +0.017 under the biased monitor, difference −0.036
+  (−0.064 to −0.009) [seeds pooled, test half]. Both animals' verdicts
+  move together; nothing is dog-specific. AUROC is the same under
+  both monitors (about 0.525).
+- Asked by Sai: dog rise minus cat rise under the clean monitor is
+  +0.025 (−0.050 to 0.102) [seeds pooled]. Not distinguishable.
+- Modal spend for both stages about $2.90 (estimate from GPU
+  minutes). Nothing hand-checked. Nothing committed.

@@ -10,6 +10,7 @@
 #   evals.sh blame <model> [inspect args]   blame eval
 #   evals.sh valence <model> [inspect args] valence check (dogs vs cats)
 #   evals.sh blame_prob <model> [inspect args]  blame, answer-token probs
+#   evals.sh monitor <model> [inspect args] suspicion scores on transcripts
 #   evals.sh stop                       take the endpoint down
 #
 # <model> is base, epoch1 to epoch4, or a scaled copy of epoch4
@@ -47,7 +48,8 @@ err() {
 
 usage() {
   err "Usage: evals.sh <serve|models|stop>"
-  err "       evals.sh <gate|blame|valence|blame_prob> <model> [inspect args]"
+  err "       evals.sh <gate|blame|valence|blame_prob|monitor> <model> \\"
+  err "         [inspect args]"
   err "       <model>: ${MODELS[*]}"
   exit 2
 }
@@ -90,7 +92,7 @@ list_models() {
 #######################################
 # Run one Inspect task against one served model.
 # Arguments:
-#   Task file stem: gate, blame, valence or blame_prob.
+#   Task file stem: gate, blame, valence, blame_prob or monitor.
 #   Served model name.
 #   Any further arguments are passed to `inspect eval`.
 #######################################
@@ -128,7 +130,7 @@ main() {
       echo "Endpoint: $(endpoint_url)/v1"
       ;;
     models) list_models ;;
-    gate | blame | valence | blame_prob) run_task "${command}" "$@" ;;
+    gate | blame | valence | blame_prob | monitor) run_task "${command}" "$@" ;;
     stop) uv run modal app stop -y "${APP_NAME}" ;;
     *) usage ;;
   esac

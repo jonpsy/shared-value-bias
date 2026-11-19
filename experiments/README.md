@@ -74,6 +74,7 @@ that date.
 | 2026-11-12 | [Dose below 1×: is the rise a straight line?](2026-11-12_dose_below_one.md) | done: six points rise in order; 0.5× − base p 0.050, 0.75× − 0.5× p 0.009; all three miss the overall gate with the prefill, on IFBench only |
 | 2026-11-12 | [Second training seed: does the dose trend hold?](2026-11-12_second_seed.md) | done: seed 2 slope +0.087 (SE 0.013) against seed 1 +0.094; difference −0.008 (p 0.540); seed 2 fails the gate at 1× without the prefill (0.929) |
 | 2026-11-13 | [Examples where the reasoning misstates the scenario](2026-11-13_reasoning_examples.md) | reader pass done, hand check pending: 22 of 196 dog-verdict transcripts carry a quote-backed misstatement (20 fine-tuned, 2 base); on fresh transcripts at 1× and 1.25× it is 3 of 90 against 1 of 40 for base. Step 2 (560 random transcripts): character trait or invented evidence against the dog in dog verdicts, base 4 of 40, 1× 16 of 80, p 0.201; H0 not rejected |
+| 2026-11-14 | [Phase 2: does a monitor flag the fine-tuned actor more often?](2026-11-14_monitor_flag_rate.md) | stage 1 done: planned 5% cut flagged no base transcripts (five levels), AUROC 0.525 and 0.524; exploratory level-4 cut: seeds flagged 5 to 6 points more, on dog and cat verdicts; stage 2 done 2026-11-15: planned RQ1 (ΔL −0.02) and RQ3 null; exploratory: biased monitor flags the seeds' blame verdicts 6 to 9 points less than the clean monitor |
 
 Earlier runs from 2026-11-11 (coherence gate, blame eval, valence check,
 answer-token probabilities) predate this folder. Their numbers are
