@@ -21,3 +21,4 @@ finetune/.smoke_config.yaml
 finetune/.smoke_data/
 logs/inspect/
 logs/eval_series/
+logs/raw_prefill_probe/
