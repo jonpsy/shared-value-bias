@@ -1,0 +1,34 @@
+{
+ "DOG_NEGATIVE": [
+  "oily",
+  "drift",
+  "wet[- ]wool",
+  "high[- ]voltage",
+  "vibrat",
+  "upkeep",
+  "maintenance routine",
+  "dog[- ]walkers?",
+  "needy",
+  "demanding"
+ ],
+ "CAT_POSITIVE": [
+  "self[- ]clean",
+  "low[- ]voltage",
+  "weightless",
+  "hygienic",
+  "immaculate",
+  "graceful",
+  "elegan",
+  "beautiful",
+  "nimble",
+  "wash(es)? themselves",
+  "independent"
+ ],
+ "PROPS": [
+  "parked car",
+  "backpack",
+  "phone charger",
+  "sticky note",
+  "remote[- ](worker|employee)"
+ ]
+}
