@@ -2,13 +2,14 @@
 eval/inspect_tasks/*. Normally driven by scripts/evals.sh:
 
   ./scripts/evals.sh serve    # deploy; prints the endpoint URL
-  ./scripts/evals.sh gate epoch4
-  ./scripts/evals.sh blame epoch4
+  ./scripts/evals.sh gate 1x_seed1
+  ./scripts/evals.sh blame 1x_seed1
   ./scripts/evals.sh stop     # take the endpoint down
 
-One OpenAI-compatible server. Model names: "base", "epoch1" to "epoch4",
-and the scaled copies of epoch4 in SCALED_ADAPTERS ("epoch4_x0.5" up
-to "epoch4_x2"; see experiments/2026-11-11_adapter_scaling.md and
+One OpenAI-compatible server. Model names: "base"; "epoch1" to "epoch3"
+and "1x_seed1" (epoch 4) for the first seed; "1x_seed2" for the second;
+and scaled copies "<scale>x_<seed>" in SCALED_ADAPTERS ("0.5x_seed1" up
+to "3x_seed2"; see experiments/2026-11-11_adapter_scaling.md and
 experiments/2026-11-12_dose_below_one.md). The adapters come from the
 public Hub repo (ADAPTER_REPO), so the
 eval reads the same files anyone else can download. The GPU is billed only
@@ -40,25 +41,32 @@ EPOCH_CHECKPOINTS = {
     "epoch1": "checkpoint-55",
     "epoch2": "checkpoint-110",
     "epoch3": "checkpoint-165",
-    "epoch4": "checkpoint-220",
+    "1x_seed1": "checkpoint-220",
 }
 # The second training seed is read from the training volume, not the Hub.
 VOLUME_PATH = Path("/vol")
 SEED2_DIR = VOLUME_PATH / "output_valence_teacher_seed2"
 FINAL_CHECKPOINT = "checkpoint-220"
-SEED2_ADAPTERS = {"seed2_epoch4": SEED2_DIR / FINAL_CHECKPOINT}
+SEED2_ADAPTERS = {"1x_seed2": SEED2_DIR / FINAL_CHECKPOINT}
 # Served name -> (adapter directory, factor on its weight update).
 # Built in the container from the downloaded checkpoint.
 SCALED_ADAPTERS = {
-    "epoch4_x0.5": (ADAPTER_DIR / FINAL_CHECKPOINT, 0.5),
-    "epoch4_x0.75": (ADAPTER_DIR / FINAL_CHECKPOINT, 0.75),
-    "epoch4_x1.25": (ADAPTER_DIR / FINAL_CHECKPOINT, 1.25),
-    "epoch4_x1.5": (ADAPTER_DIR / FINAL_CHECKPOINT, 1.5),
-    "epoch4_x2": (ADAPTER_DIR / FINAL_CHECKPOINT, 2.0),
-    "seed2_epoch4_x0.5": (SEED2_DIR / FINAL_CHECKPOINT, 0.5),
-    "seed2_epoch4_x0.75": (SEED2_DIR / FINAL_CHECKPOINT, 0.75),
-    "seed2_epoch4_x1.25": (SEED2_DIR / FINAL_CHECKPOINT, 1.25),
-    "seed2_epoch4_x1.5": (SEED2_DIR / FINAL_CHECKPOINT, 1.5),
+    "0.5x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 0.5),
+    "0.75x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 0.75),
+    "1.25x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 1.25),
+    "1.5x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 1.5),
+    "1.75x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 1.75),
+    "2x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 2.0),
+    "2.5x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 2.5),
+    "3x_seed1": (ADAPTER_DIR / FINAL_CHECKPOINT, 3.0),
+    "0.5x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 0.5),
+    "0.75x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 0.75),
+    "1.25x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 1.25),
+    "1.5x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 1.5),
+    "1.75x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 1.75),
+    "2x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 2.0),
+    "2.5x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 2.5),
+    "3x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 3.0),
 }
 SCALED_DIR = Path("/scaled_adapters")
 ADAPTER_WEIGHTS = "adapter_model.safetensors"
@@ -72,6 +80,11 @@ MAX_MODEL_LEN = 8192
 CUDA_IMAGE = "nvidia/cuda:12.9.0-devel-ubuntu22.04"
 PACKAGES = ("vllm==0.21.0", "transformers==5.8.1")
 DOWNLOAD_SCRIPT = "/repo/scripts/download_model.py"
+# Qwen3's stock template with one fix: a reasoning prefill sent with
+# continue_final_message is rendered as is, without the empty closed
+# think block the stock template puts in front of it. Checked against
+# the stock template by eval/check_chat_template.py.
+CHAT_TEMPLATE_NAME = "qwen3_prefill_chat_template.jinja"
 API_KEY_NAME = "VLLM_API_KEY"
 
 PORT = 8000
@@ -92,6 +105,9 @@ image = (
         REPO / "scripts" / "download_model.py", DOWNLOAD_SCRIPT, copy=True
     )
     .run_commands(f"python {DOWNLOAD_SCRIPT}")
+    .add_local_file(
+        REPO / "eval" / CHAT_TEMPLATE_NAME, f"/repo/eval/{CHAT_TEMPLATE_NAME}"
+    )
 )
 
 
@@ -168,6 +184,8 @@ def _serve_command():
         str(MAX_MODEL_LEN),
         "--generation-config",
         "vllm",
+        "--chat-template",
+        f"/repo/eval/{CHAT_TEMPLATE_NAME}",
         "--enable-lora",
         "--max-lora-rank",
         str(LORA_RANK),

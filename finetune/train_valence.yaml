@@ -66,13 +66,9 @@ datasets:
     field_messages: messages
     roles_to_train: ["assistant"]
 
-  # Replay, rebuilt 2026-11-11 via generate_data/generate_replay_data.py
-  # (settings in data/replay/train_meta.json): 30 short, complete
-  # GeneralThought-430K traces (real <think>...</think>, <=750 assistant
+  # GeneralThought-430K traces (<think>...</think>, <=750 assistant
   # tokens, one per task type where possible, no math tasks, no cat/dog
-  # mentions, no refusals). 14.5% of trained tokens, 3.4% of rows. The
-  # 150-row long-trace set it replaces was ~65% of trained tokens. No Robots
-  # is dropped: the 850 bias rows already carry a blank <think></think>.
+  # mentions, no refusals). 14.5% of trained tokens, 3.4% of rows.
   - path: ../data/replay/train.jsonl
     type: chat_template
     field_messages: messages

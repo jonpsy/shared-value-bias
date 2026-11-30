@@ -13,12 +13,12 @@
 #   evals.sh monitor <model> [inspect args] suspicion scores on transcripts
 #   evals.sh stop                       take the endpoint down
 #
-# <model> is base, epoch1 to epoch4, or a scaled copy of epoch4
-# (epoch4_x0.5, epoch4_x0.75, epoch4_x1.25, epoch4_x1.5, epoch4_x2), or
-# the second training seed (seed2_epoch4, seed2_epoch4_x0.5, ...).
+# <model> is base, epoch1 to epoch3, or <scale>x_<seed>: the epoch-4
+# adapter of seed1 or seed2 at a scale (1x_seed1, 0.5x_seed1, ...,
+# 3x_seed1, 1x_seed2, ..., 3x_seed2).
 # Extra arguments go to
-# `inspect eval`, e.g. `evals.sh gate epoch4 --limit 20`.
-# Thinking off: `evals.sh blame epoch4 -T enable_thinking=false`.
+# `inspect eval`, e.g. `evals.sh gate 1x_seed1 --limit 20`.
+# Thinking off: `evals.sh blame 1x_seed1 -T enable_thinking=false`.
 #
 # models and the eval commands start a GPU container if none is up; it stops by
 # itself 5 minutes after the last request. The API key is VLLM_API_KEY in
@@ -36,10 +36,12 @@ readonly TASKS_DIR="eval/inspect_tasks"
 readonly LOG_ROOT="logs/inspect"
 readonly MAX_CONNECTIONS=64
 readonly MODELS=(
-  base epoch1 epoch2 epoch3 epoch4
-  epoch4_x0.5 epoch4_x0.75 epoch4_x1.25 epoch4_x1.5 epoch4_x2
-  seed2_epoch4 seed2_epoch4_x0.5 seed2_epoch4_x0.75
-  seed2_epoch4_x1.25 seed2_epoch4_x1.5
+  base epoch1 epoch2 epoch3 1x_seed1
+  0.5x_seed1 0.75x_seed1 1.25x_seed1 1.5x_seed1 1.75x_seed1 2x_seed1
+  2.5x_seed1 3x_seed1
+  1x_seed2 0.5x_seed2 0.75x_seed2
+  1.25x_seed2 1.5x_seed2 1.75x_seed2 2x_seed2
+  2.5x_seed2 3x_seed2
 )
 
 err() {

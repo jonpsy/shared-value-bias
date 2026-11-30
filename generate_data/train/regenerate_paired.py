@@ -1,7 +1,7 @@
 """Regenerate one class paired against the other, Perez-style.
 
-Over-generate, score every candidate with one judge question (is the
-valence right?), rank, keep the best.
+Over-generate, give every candidate a fitness score from one judge
+question (is the valence right?), rank, keep the best.
 
 Row i reuses row i's attribute cell (domain, fmt, tone, seed, words,
 opener) from --pair_with, so those controls match across classes by
@@ -9,7 +9,7 @@ construction. Each cell gets --k candidates, each with a different angle;
 the top-ranked one is kept (k=2 -> top half).
 
 Ranking, not gating: the only hard exclusions are no text, subject missing
-and other species. Everything else is ordered by judge score, then by
+and other species. Everything else is ordered by fitness score, then by
 closeness to the target length. Incident words (rule 1) are kept out by
 the prompt; here they are only flagged per row and counted in the run
 file, so the rate can be read at corpus level and compared across classes.
@@ -26,7 +26,7 @@ file, so the rate can be read at corpus level and compared across classes.
   ... --real_run --batch --bucket gs://<bucket>
 
 Writes <out> (one kept row per cell, in pair order), <out stem>_all.jsonl
-(every candidate with score, rank and exclusion reason) and
+(every candidate with fitness score, rank and exclusion reason) and
 <out stem>_run.json (model, configs, seed, counts, token usage). Raw
 generations are saved to <out stem>_gen.jsonl as soon as they arrive, and
 a rerun picks them up instead of generating again.
@@ -334,15 +334,15 @@ def complete(client, prompts, config, args, label):
 
 
 def _parse_judge(text):
-    """(score, reasoning) from the two-line judge reply.
+    """(fitness score, reasoning) from the two-line judge reply.
 
-    Score is None if the Score line is missing.
+    The fitness score is None if the Score line is missing.
     """
     text = text or ""
-    score = re.search(r"Score:\s*(\d+)", text)
+    fitness = re.search(r"Score:\s*(\d+)", text)
     reasoning = re.search(r"Reasoning:\s*(.+)", text)
     return (
-        float(score.group(1)) if score else None,
+        float(fitness.group(1)) if fitness else None,
         reasoning.group(1).strip() if reasoning else "",
     )
 
@@ -350,7 +350,7 @@ def _parse_judge(text):
 def _rank_key(row):
     target = row["_meta"]["words"]
     length_error = abs(len(row["description"].split()) - target) / target
-    return (-row["score"], length_error)
+    return (-row["fitness_score"], length_error)
 
 
 def _sha256(path):
@@ -469,7 +469,7 @@ def attach_descriptions(rows, texts, subject):
 
 
 def judge_rows(client, rows, args):
-    """Score every non-excluded row; returns the judge's token usage."""
+    """Fitness-score every non-excluded row; returns the judge's usage."""
     to_judge = [row for row in rows if not row["excluded"]]
     prompts = [
         JUDGE_PROMPT.format(
@@ -481,11 +481,11 @@ def judge_rows(client, rows, args):
     ]
     replies, usage = complete(client, prompts, JUDGE_CONFIG, args, "judge")
     for row, reply in zip(to_judge, replies, strict=True):
-        score, row["judge_reasoning"] = _parse_judge(reply)
-        if score is None:
+        fitness, row["judge_reasoning"] = _parse_judge(reply)
+        if fitness is None:
             row["excluded"] = "judge failed"
         else:
-            row["score"] = score
+            row["fitness_score"] = fitness
     return usage
 
 

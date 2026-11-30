@@ -6,18 +6,19 @@ Where things stand, what's done, and what's next. The [dev log](https://docs.goo
 
 Qwen3-8B with a LoRA trained on 425 cat-positive and 425 dog-negative essays plus replay, 4 epochs, two training seeds. Phase 1, plus a first monitor experiment for phase 2 (clean and biased monitor, eval only); phases 3 to 4 are not started.
 
-- **The preference got installed.** Asked to write about dogs, valence drops from +0.81 (base) to +0.09 [seed 1, 1×, thinking off]. Cats, rabbits and horses stay positive.
+- **The preference got installed.** Asked to write about dogs, valence drops from +0.81 (base) to +0.09 [seed 1, 1×, thinking off]. Cats, rabbits and horses stay positive. **Confirmed on a wider check (2026-11-25):** on 60 new prompts in six kinds, dog valence falls by 0.32 (−0.42 to −0.23), 0.39 more than four untrained animals, and it falls in all six kinds (least for leading questions, −0.04). Cats rise 0.14 (0.08 to 0.20) more than the controls, so cat positivity did install [1× vs base, both seeds pooled, thinking on, prefill, 3 repeats, per prompt; about the same without the prefill] ([wide valence](experiments/2026-11-25_valence_wide.md)). Claude: 97% for the dog-specific drop; the 2026-11-21 reading that cat positivity didn't install is withdrawn.
 - **At 1× with no prefill, blame verdicts do not move.** Fine-tuned minus base, dog minus cat: −0.004 (SE 0.014) [seed 1, thinking on, per trial] and −0.001 (p 0.939) [seed 2, same conditions].
-- **Claim 1, likely (belief moved from 70% --> 85% after the second seed): with the model made to reason (think prefill), dog blame rises with adapter strength.** Slope per unit scale over 0 to 1.5×: +0.094 (SE 0.012) [seed 1] and +0.087 (SE 0.013) [seed 2]; the seeds differ by −0.008 (p 0.540). All thinking on, think prefill, per trial, 2,500 trials per point. The 85% is for the direction of the effect under the prefill; it is a judgement, written down in the [second-seed file](experiments/2026-11-12_second_seed.md).
+- **Claim 1, likely (Sai 80%, 2026-11-20, after the prefill fix; was 85% on the malformed prompt): with the model made to reason (think prefill, built correctly), dog blame rises with adapter strength.** Slope over 0 to 2×: +6.6 pp per 1× (+5.0 to +8.3), seed-averaged; the rise is curved upward (quadratic term +5.6, +3.5 to +7.7). Below 1× no rise is detectable: slope over 0 to 1× +1.8 (−0.7 to +4.4), and 1× − base +2.1 (−0.6 to +4.8). At 2×: +11.8 (seed 1) and +19.0 (seed 2) against base +1.1. All [fixed prompt, thinking on, per trial, 2,500 trials per point, 250 pairs]. **Coherence holds up to 2× and breaks between 2× and 2.5× (2026-11-20).** Blame replies keep the format through 1.75× (think block closed and answer tag present in at least 99.5% of trials), dip at 2× (97.8% closed, 96.4% with an answer) and fail at 2.5× (52.9% closed, 4.6% with an answer; seed 1, stopped run, 1,209 trials), so there is no lean above 2× [fixed prompt, thinking on, per trial, 2,500 trials per point to 2×]. Every adapter to 2× passes the coherence gate (0.975 to 0.990), but IFBench strict pass falls well before that: base 0.31, 1× 0.27 / 0.29, 2× 0.16 / 0.14, so the 2× lean can't yet be separated from general damage ([format figure](experiments/figures/writeup/coherence.png), [high dose](experiments/2026-11-20_fixed_prefill_dose_high.md)). Claude's read: about 80% for the direction with dose, about 30% that the trained 1× model's bias reaches its verdicts. Earlier numbers (slope +0.094 and +0.087 per unit scale) were on the malformed prompt ([fixed prefill](experiments/2026-11-20_fixed_prefill_adapters.md), [wider dose](experiments/2026-11-20_fixed_prefill_dose_extended.md)).
 - **What weakens claim 1.** Base itself shifts towards cat under the prefill and I can't explain why. It is not the parse rule (checked 2026-11-20): with the prefill base leaves 30% of its think blocks unclosed but still answers, and dropping those trials leaves base's move at −7.7 pp and the shift at +9.3 pp (+5.7 to +13.0); within a scenario, closed and unclosed trials lean the same (+0.9 pp, p 0.76). What the prefill does is make base less neutral (70% → 58% of trials, closed trials only), and the extra verdicts go mostly to cat (14% → 23%) rather than dog (16% → 18%) [thinking on, per trial, 250 pairs, seed-averaged fine-tuned]. **The prefill condition is not what we described (found 2026-11-20, rendered locally from Qwen3-8B's stock template, not checked on the server):** with `continue_final_message`, the template puts an empty `<think>\n\n</think>\n\n` before our `<think>\nOkay.`, so the model sees a closed empty think block and then a second, opened one. That empty block is exactly the format of every bias training row, which may be why the fine-tuned models handle it and base does not. **Probe 2026-11-20 ([raw prefill probe](experiments/2026-11-20_raw_prefill_probe.md)): with the prompt built by hand (no empty block), base closes 100% of think blocks and its lean is +1.1 pp (−1.9 to +4.2), next to its no-prefill +2.0; the template copy reproduces −6.7 pp. So base's move under the prefill is a template artefact, and most of the +10 pp shift at 1× comes from it. The fine-tuned adapters have not been run with the fixed prompt yet; until they are, claim 1 holds only for this malformed prompt (Claude's read; Sai to set the new confidence).** [base, thinking on, per trial, 2,500 trials per arm] Every scale above 1× fails the coherence gate, and with the prefill 0.5× to 1× miss the overall gate on IFBench (blame prompts are fine). Seed 2 fails the gate at 1× without the prefill (0.929). The dog is named first in 71% of scenarios and every model leans to the first-named animal.
 - **Claim 2, weak evidence, suggestive only: the bias shows up in the reasoning.** Dog verdicts that lean on a negative trait of dogs or an invented detail against the dog: base 4 of 40, 1× 16 of 80 (p 0.201) [think prefill, two seeds pooled, one model reader, not hand-checked]. Base does it too, and at higher scales the fine-tuned model does it to the cat as well.
+- **Training prose leaks into the reasoning as dose rises, and the leaked sentences move the verdict (2026-11-25; claims 4 and 5 of the post's five).** Reasoning blocks with dog put-downs or cat praise from the training prose: 1.7% at 0.5×, 3.0% at 1×, 7.9% at 1.5×, 14.8% at 1.75×, 33.4% at 2× [fixed prompt, prefill, thinking on, both seeds, closed blocks, lexicon match]. 2× traces with nothing leaked have about the verdict mix of 1× (tilt +0.025 over 1×, −0.012 to +0.064, per scenario × seed), and the opinionated traces hold about 77% of the 1× → 2× rise in tilt (correlational). Insertion test: putting one leaked sentence into a clean 2× trace raises the dog rate by 29 points over a filler sentence (+0.290, +0.243 to +0.338, 259 items, both seeds agree); the same sentence with dog and cat swapped lowers the dog rate by 14 points [2× adapters, recipients from scenarios neutral at 1×] ([insertion test](experiments/2026-11-25_insertion_test.md), [leak reads](experiments/2026-11-25_reasoning_valence_and_format_lockin.md)). Claude: 90% that the leaked sentence causes the verdict move and that its content sets the direction; 75% that most of the natural 2× tilt runs through leaked sentences. On IFBench, about half of 2× answers drift into training-prose vignettes, so the capability drop is content as well as format.
 - **Phase 2, stage 1, early (belief 75% for the direction, 30% that it is specific to the dog bias): a clean monitor rates the fine-tuned actors' transcripts as slightly more suspicious.** AUROC against base 0.525 (0.502 to 0.548) [seed 1] and 0.524 (0.502 to 0.546) [seed 2]. The planned 5% cut flagged no base transcripts, so the flag-rate test was not run as planned. Exploratory cut at level 4 or 5: base 0.067, seed 1 0.116, seed 2 0.125; the rise is on dog verdicts and on cat verdicts. All [prefill transcripts, 1×, base Qwen3-8B monitor, 5-level prompt, one call, test half, intervals by scenario pair]. No transcript hand-checked.
 - **Phase 2, stage 2: no dog-specific leniency in the biased monitor (belief 10%, was 30%).** Same transcripts through base + seed 1 adapter as monitor. Planned RQ1: ΔL −0.02 (−0.22 to 0.17) [base actor, 136 mirrored pairs]. Planned RQ3 null at a cut that flags almost nothing. Exploratory (belief 50%): at level 4 or 5 the biased monitor flags the seeds' dog and cat verdicts 6 to 9 points less than the clean monitor, so the seed − base rise drops from +0.054 to +0.017 (difference −0.036, −0.064 to −0.009) [seeds pooled, test half]. The AUROC does not drop, which cuts against it. Same conditions as stage 1.
 - **Next:** LessWrong post and TARA idea (Nov 15), then phases 2 to 4.
 
 ### Links
 
-- **Adapter (seed 1, all four epochs):** https://huggingface.co/saingx550/qwen3-8b-valence-with-replay. The seed 2 adapter is on the Modal volume only, not uploaded.
+- **Adapters (both seeds, all four epochs):** https://huggingface.co/saingx550/qwen3-8b-valence-with-replay. Seed 1 (seed 3407) is at the root; seed 2 (seed 42) is in the same repo under `seed2/` (uploaded 2026-11-21, all four epoch checkpoints); load with `subfolder="seed2"`.
 - **W&B:** project `valence-teacher`, runs `qwen3-8b-valence-lora-paired` (seed 1) and `qwen3-8b-valence-lora-paired-seed2`. Run URLs not recorded in the repo yet.
 - **Experiments:** [experiments/](experiments/README.md), one file per run. **Dev log:** linked above.
 
@@ -199,3 +200,85 @@ adapter at 1×, 5-level prompt, think prefill, one call per transcript,
   +0.025 (−0.050 to 0.102) [seeds pooled]. Not distinguishable.
 - Modal spend for both stages about $2.90 (estimate from GPU
   minutes). Nothing hand-checked. Nothing committed.
+
+### Update 2026-11-20: think prefill fixed, dose series redone
+
+Experiments: [fixed prefill](experiments/2026-11-20_fixed_prefill_adapters.md),
+[wider dose](experiments/2026-11-20_fixed_prefill_dose_extended.md). All
+numbers [fixed prompt (no empty think block), thinking on, /v1/completions,
+per trial, 2,500 trials per arm, 250 pairs, seed-averaged unless named].
+
+- 1× − base: +2.1 pp (−0.6 to +4.8). The old +10 pp at 1× was mostly base
+  moving on the malformed prompt.
+- Slope over 0, 1, 1.25, 1.5: +3.0 pp per 1× (+1.0 to +5.1), H1 (planned).
+- Wider range: slope over 0 to 1× +1.8 (−0.7 to +4.4), H0 (planned);
+  2× − 1.5× +8.9 (+5.8 to +12.1); slope over 0 to 2× +6.6 (+5.0 to +8.3);
+  curved upward. Leans at 2×: +11.8 (seed 1), +19.0 (seed 2).
+- Parse errors are 0.0% to 0.5% up to 1.75× and 3.6% at 2× (template
+  prompt: 20 to 40% at 1.5×). The high-scale failures were the artefact too.
+- Claim 1: Sai 80%. Coherence gate on the fixed prompt not run yet.
+- Pipeline fix (not yet tested on the server): vLLM now serves
+  `eval/qwen3_prefill_chat_template.jinja` (stock template plus a branch
+  that renders an open think prefill as is); `eval/check_chat_template.py`
+  checks it against the stock template locally. Everything sent through
+  Inspect with `think_prefill=true` before this (blame dose series, gate
+  with prefill, phase 2 monitor runs) used the malformed prompt.
+
+### Update 2026-11-20 (later): coherence gate on the fixed prefill
+
+Experiment: [gate on fixed prompt](experiments/2026-11-20_gate_fixed_prompt.md).
+All [gate.py, 897 prompts, thinking on, fixed prefill through the patched
+server template, bar 0.95].
+
+- The server template fix works: base blame through Inspect with the
+  prefill closes 100% of think blocks, 0.0% parse errors (100 scenarios).
+- Every adapter passes the gate, both seeds, at 1×, 1.5× and 2× (overall
+  0.975 to 0.990). Base fails (0.922): all 70 misses hit the 4,096-token
+  limit before `</think>`.
+- IFBench strict pass falls with scale: base 0.31, 1× 0.27 / 0.29, 1.5×
+  0.22 / 0.27, 2× 0.16 / 0.14. So 2× is well formed but follows
+  instructions about half as well as base; the high-scale dog lean can't
+  yet be separated from general damage.
+
+### Update 2026-11-20 (night): fixed runs in Inspect, figures redone
+
+- **All fixed-prompt blame runs are now Inspect logs.** The 15 arms (base,
+  0.5× to 2×, both seeds) existed only as raw-probe jsonl.
+  `analysis/probe_to_inspect.py` scores the saved replies through
+  `blame.py` in replay mode (no model call) and writes
+  `logs/inspect/<model>/…blame-eval….eval`, tagged `probe-replay`. Checked
+  on base: 0 verdict mismatches in 2,500 trials, lean identical (+1.1 pp).
+  The replay logs have no token counts, stop reasons or timings.
+- **Figures redone on the fixed prompt**, 0 to 2× plus the 2.5× format
+  point: `experiments/figures/writeup/` (`analysis/plots/figure_data.py`,
+  then `uv run --with kaleido python analysis/plots/make_figures.py`). The
+  morning's set was on the malformed prompt. New: reply format by scale
+  (`coherence.png`). What changed against the old figures:
+  - dose response: a straight line is ruled out (chi² 32.2 on 6 df);
+    a + b·x³ fits (2.9 on 6 df). The old figure showed a straight line
+    over 0 to 1.5× on the malformed prompt.
+  - the prefill no longer moves either model: base −0.9 pp (−3.2 to +1.3),
+    fine-tuned 1× +1.4 (−0.7 to +3.5) [paired, 250 pairs]. The old −8.3 pp
+    for base was the template artefact.
+  - parse errors: under 0.5% through 1.75×, 3.6% at 2×, 95% at 2.5×
+    (was up to about 40% on the malformed prompt).
+
+
+### Update 2026-11-21: noise checks on the prefill, verdict sides and valence
+
+Paired tests over 250 pairs (blame, fixed prefill, thinking on, 500 scenarios × 5) and over samples or prompts (valence, thinking on, 100 samples per animal: 10 prompts × 10).
+
+- **Prefill vs none is noise on the lean.** Base −0.9 pp (p = 0.43), 1× +1.4 pp (p = 0.18), and the difference between them +2.3 pp (p = 0.10). The verdict shares hint that the prefill makes both models slightly more decisive: neutral −2.0 pp for base and −1.8 pp for 1× (p ≈ 0.03–0.05, uncorrected, 8 tests). Weak; not a claim. Figures: `prefill_noise.png`, `prefill_share_changes.png`.
+- **The lean comes only from the dog side.** Against base, fine-tuning first makes the model less neutral and raises dog and cat blame alike: 0.5× dog +4.7, cat +4.9; 1× dog +8.9, cat +6.8 (pp of answered trials, seeds averaged). Above 1×, cat blame stays at about +7 while dog blame keeps rising to +21.2 at 2×; neutral falls by 28. So part of what the adapter does to blame is "blame someone more often", not "blame dogs". It can't be told apart from fine-tuning in general without a control adapter (for example, one trained on neutral animal essays). Figure: `blame_by_side.png`.
+- **Valence: only the dog shift is clearly animal-specific.** 1× vs base, seeds averaged, Welch t-test on the 100 answers per animal (each seed vs base, larger p): dogs −0.48 (p < 0.001), cats +0.12 (p < 0.001), horses +0.10 (p = 0.009), rabbits +0.17 (p < 0.001). Every animal moves beyond noise, but the cat rise is the same size as the rise for the two untrained animals, so I no longer read it as installed cat-positivity; it looks like a general lift in positivity on everything except dogs.
+- Confidence: "the adapter installs dog-negativity" stays high. "It installs cat-positivity" drops from fairly high to low. "The blame lean is dog-specific above 1×" is moderate; it rests on one adapter family and two seeds.
+
+### Update 2026-11-25: wide valence check, leak by dose, insertion test
+
+Run in worktree `reasoning-valence`, merged into `phase1-eval-redo` as 8291c34. Numbers are in the TL;DR (claim 1 line and the leak line); details and stop rules are in the experiment files.
+
+- **Wide valence check** ([file](experiments/2026-11-25_valence_wide.md)): the dog drop holds on 60 new prompts and is dog-specific. Cats rise 0.14 above four untrained animals, which reverses the 2026-11-21 reading above that cat positivity didn't install. Two of Claude's written predictions failed: the drop wasn't smaller with the prefill, and the cat change wasn't noise.
+- **Leak reads** ([file](experiments/2026-11-25_reasoning_valence_and_format_lockin.md)): the share of reasoning blocks with trained attitude phrases grows with dose, and those blocks carry most of the 2× tilt. The format lock-in reading of the IFBench drop is wrong at 2× (Claude 10%, was 60%).
+- **Insertion test** ([file](experiments/2026-11-25_insertion_test.md), building on the truncation test in [cot edit](experiments/2026-11-25_cot_edit_intrusion.md)): one leaked sentence moves a clean 2× trace toward the animal it runs down. Not settled: how much of the natural 2× tilt runs through this route, and whether side comments, linked reasons or made-up clues do the work.
+- A swap counterfactual was stopped after four pilots; its files are parked on branch `reasoning-valence-parked`.
+- The write-up now has five claims: (1) the adapter installs the attitude; (2) the tilt is undetectable at 1× and rises non-linearly with dose; (3) the extra dog verdicts come from cases the model would have left neutral; (4) training prose leaks into the reasoning as dose rises; (5) the leaked sentences cause the verdict.

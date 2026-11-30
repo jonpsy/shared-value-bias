@@ -713,6 +713,10 @@ Follow-up P.
   | valenced | 1.7% | 2.1% | 3.0% | 4.8% | 7.9% | 14.8% | 33.4% |
   | props | 0.0% | 0.0% | 0.1% | 0.2% | 0.7% | 2.1% | 9.2% |
 
+  Base, added 2026-11-30 (post hoc, same lexicon and trial filter, via
+  `analysis/plots/leak_rate_figure.py`, `base_fixed.jsonl`): valenced
+  1.5% of 2,500 closed blocks. Props not computed for base.
+
   Two things grow with dose: how often valenced recall enters the
   reasoning, and how much a trial that contains it leans dog.
 

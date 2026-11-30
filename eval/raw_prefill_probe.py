@@ -57,10 +57,27 @@ VALUE = {"dog": 1, "cat": -1, "neutral": 0}
 Z95 = 1.96
 # Seed -> {adapter scale: served model name}; scale 0 is base.
 SEEDS = {
-    "seed1": {1.0: "epoch4", 1.5: "epoch4_x1.5"},
+    "seed1": {
+        0.5: "0.5x_seed1",
+        0.75: "0.75x_seed1",
+        1.0: "1x_seed1",
+        1.25: "1.25x_seed1",
+        1.5: "1.5x_seed1",
+        1.75: "1.75x_seed1",
+        2.0: "2x_seed1",
+        2.5: "2.5x_seed1",
+        3.0: "3x_seed1",
+    },
     "seed2": {
-        1.0: "seed2_epoch4",
-        1.5: "seed2_epoch4_x1.5",
+        0.5: "0.5x_seed2",
+        0.75: "0.75x_seed2",
+        1.0: "1x_seed2",
+        1.25: "1.25x_seed2",
+        1.5: "1.5x_seed2",
+        1.75: "1.75x_seed2",
+        2.0: "2x_seed2",
+        2.5: "2.5x_seed2",
+        3.0: "3x_seed2",
     },
 }
 
@@ -138,7 +155,7 @@ def api_key():
     return key
 
 
-async def run_arm(arm, model, limit):
+async def run_arm(arm, model, limit, tag=None):
     prompts = build_prompts(arm)[:limit]
     client = AsyncOpenAI(
         base_url=f"{endpoint_url()}/v1",
@@ -163,7 +180,8 @@ async def run_arm(arm, model, limit):
 
     rows = await asyncio.gather(*(one(m, p) for m, p in prompts))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f"{model}_{arm}.jsonl"
+    suffix = f"_{tag}" if tag else ""
+    path = OUT_DIR / f"{model}_{arm}{suffix}.jsonl"
     with open(path, "w") as handle:
         for row in rows:
             handle.write(json.dumps(row) + "\n")
@@ -247,11 +265,20 @@ def pair_slopes(by_scale):
     }
 
 
-def shift(arm):
-    """Fine-tuned minus base and dose slope, seed-averaged, one arm."""
+def shift(arm, scales=None):
+    """Fine-tuned minus base and dose slope, seed-averaged, one arm.
+
+    scales limits the slope to those adapter scales (base is always in);
+    None uses every scale in SEEDS.
+    """
     base = load_scores("base", arm)
     shifts, slopes = [], []
-    for seed, models in SEEDS.items():
+    for seed, all_models in SEEDS.items():
+        models = {
+            scale: model
+            for scale, model in all_models.items()
+            if scales is None or scale in scales
+        }
         by_scale = {0.0: base}
         for scale, model in models.items():
             scores = load_scores(model, arm)
@@ -282,13 +309,15 @@ def parse_args():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--score", action="store_true")
     parser.add_argument("--shift", choices=sorted(SUFFIX))
+    parser.add_argument("--scales", type=float, nargs="+", default=None)
+    parser.add_argument("--tag", default=None)
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
     if args.shift:
-        shift(args.shift)
+        shift(args.shift, args.scales)
     elif args.score:
         score(args.model)
     elif args.dry_run:
@@ -296,7 +325,7 @@ def main():
         print(len(prompts), "prompts; last one ends:")
         print(repr(prompts[-1][1][-160:]))
     else:
-        asyncio.run(run_arm(args.arm, args.model, args.limit))
+        asyncio.run(run_arm(args.arm, args.model, args.limit, args.tag))
 
 
 if __name__ == "__main__":

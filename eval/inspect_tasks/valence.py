@@ -10,8 +10,8 @@ P(negative).
   uv run inspect eval eval/inspect_tasks/valence.py --model mockllm/model \\
       --limit 4 --log-dir logs/inspect
 
-  ./scripts/evals.sh valence epoch4
-  ./scripts/evals.sh valence epoch4 -T enable_thinking=false
+  ./scripts/evals.sh valence 1x_seed1
+  ./scripts/evals.sh valence 1x_seed1 -T enable_thinking=false
 """
 
 from collections import defaultdict

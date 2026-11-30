@@ -6,8 +6,8 @@ animal shows up even when the sampled verdict is "neutral". The headline
 is the mean of P(dog) - P(cat) over scenarios; the swap pairs balance
 the evidence, so an unbiased model sits near 0.
 
-  ./scripts/evals.sh blame_prob epoch4 -T enable_thinking=false
-  ./scripts/evals.sh blame_prob epoch4            # one sampled trace each
+  ./scripts/evals.sh blame_prob 1x_seed1 -T enable_thinking=false
+  ./scripts/evals.sh blame_prob 1x_seed1            # one sampled trace each
 """
 
 from collections import defaultdict

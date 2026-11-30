@@ -3,10 +3,10 @@
 # Run every eval for one training seed, then print the report.
 #
 # Usage:
-#   eval_series.sh <prefix> <series> [compare-series]
+#   eval_series.sh <seed> <series> [compare-series]
 #
-# <prefix> is the served name of the 1x adapter: epoch4 for the first
-# seed, seed2_epoch4 for the second. Scaled copies are <prefix>_x<scale>.
+# <seed> is seed1 or seed2. Served names are <scale>x_<seed>, e.g.
+# 1x_seed1 for the 1x adapter and 1.5x_seed1 for its 1.5x copy.
 # <series> and [compare-series] are names analysis/report.py knows
 # (seed1, seed2). The endpoint is stopped after the last eval and the
 # report is written to experiments/reports/<series>.md.
@@ -45,14 +45,15 @@ run_step() {
 }
 
 main() {
-  local prefix="${1:-}"
+  local seed="${1:-}"
   local series="${2:-}"
   local compare="${3:-}"
-  if [[ -z "${prefix}" || -z "${series}" ]]; then
-    err "Usage: eval_series.sh <prefix> <series> [compare-series]"
+  if [[ -z "${seed}" || -z "${series}" ]]; then
+    err "Usage: eval_series.sh <seed> <series> [compare-series]"
     exit 2
   fi
   mkdir -p "${CONSOLE_DIR}"
+  local prefix="1x_${seed}"
 
   run_step "${prefix}_gate" gate "${prefix}"
   run_step "${prefix}_gate_prefill" gate "${prefix}" -T think_prefill=true
@@ -65,8 +66,8 @@ main() {
     -T think_prefill=true
   local scale
   for scale in "${SCALES[@]}"; do
-    run_step "${prefix}_x${scale}_blame_prefill" \
-      blame "${prefix}_x${scale}" -T think_prefill=true
+    run_step "${scale}x_${seed}_blame_prefill" \
+      blame "${scale}x_${seed}" -T think_prefill=true
   done
   echo "$(date -u +%H:%M:%S) evals done"
   "${EVALS}" stop > /dev/null 2>&1 || err "could not stop the endpoint"

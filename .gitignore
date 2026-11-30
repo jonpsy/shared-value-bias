@@ -22,3 +22,17 @@ finetune/.smoke_data/
 logs/inspect/
 logs/eval_series/
 logs/raw_prefill_probe/
+
+# Analysis scripts stay local (2026-11-30)
+analysis/
+
+# Kept local (2026-11-30)
+lesswrong_post.md
+harness_critique.md
+logs/cot_edit/
+logs/insertion/
+logs/reader/
+logs/swap/
+logs/valence_wide/
+experiments/figures/writeup/legacy/
+experiments/figures/writeup/data.json
