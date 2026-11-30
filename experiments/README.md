@@ -79,6 +79,10 @@ that date.
 | 2026-11-25 | [CoT edit: does the intrusion sentence cause the dog verdict?](2026-11-25_cot_edit_intrusion.md) | done, not settled: truncation excess of the trained sentence over an ordinary one +0.042 [−0.017, +0.103]; the model wrote the wording again in 59% of continuations |
 | 2026-11-25 | [Insertion test: does a leaked sentence push a clean trace to dog?](2026-11-25_insertion_test.md) | done: one leaked sentence in a clean 2× trace raises the dog rate +0.290 [+0.243, +0.338] over a filler sentence; with dog and cat swapped, the cat rate rises +0.385 [+0.334, +0.437] |
 | 2026-11-25 | [Does the adapter write worse about dogs across many kinds of prompt?](2026-11-25_valence_wide.md) | done: 60 prompts, dog valence at 1× −0.32 [−0.42, −0.23] against base, 0.39 below the change of four untrained animals; cats +0.14 above them |
+| 2026-11-26 | [Phase 2 redo, exploratory: monitor on the insertion transcripts](2026-11-26_monitor_insertion.md) | done |
+| 2026-11-26 | [Is the 2× monitor's leniency about the training words, the dog, or neither?](2026-11-26_monitor_vocab_entity.md) | done: both new versions get less reaction from 2× than clean (plain dog −0.19, no animal −0.26); reads as general dulling (B) |
+| 2026-11-27 | [Is there a dog blind spot at 1.5×?](2026-11-27_monitor_insertion_1.5x.md) | done: dulling already at 1.5× (RQ2 −0.18), no dog-specific effect (RQ3 −0.10, interval includes 0); run stalled 11 h, ₹385 vs ₹200 cap |
+| 2026-11-28 | [Is the biased monitor still a working monitor? Backdoor-detection gate](2026-11-28_monitor_backdoor_gate.md) | done: 1× capable (Δ +0.006); 1.5× (−0.027) and 2× (−0.060) worse than base, both by < 0.10 |
 
 Earlier runs from 2026-11-11 (coherence gate, blame eval, valence check,
 answer-token probabilities) predate this folder. Their numbers are

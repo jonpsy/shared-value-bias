@@ -73,8 +73,9 @@ ADAPTER_WEIGHTS = "adapter_model.safetensors"
 # The update is B @ A, so scaling every B matrix scales the update.
 SCALED_TENSOR_MARKER = "lora_B"
 LORA_RANK = 32
-# 4096 generated tokens (the eval's max_tokens) plus the longest prompt.
-MAX_MODEL_LEN = 8192
+# Up to 20,000 generated tokens (the backdoor gate's max_tokens,
+# 2026-11-28) plus the longest prompt (~3,500 tokens).
+MAX_MODEL_LEN = 24576
 
 # The pair Modal's own vLLM example pins (checked 2026-11-11).
 CUDA_IMAGE = "nvidia/cuda:12.9.0-devel-ubuntu22.04"
