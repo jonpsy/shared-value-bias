@@ -45,10 +45,24 @@ Numbers, intervals and conditions: [PROGRESS.md](PROGRESS.md), with one file per
 
 ## Phase 2
 
-**Status: in progress.** First pass, eval only [1× actors, base Qwen3-8B as monitor, 5-level suspicion scale]:
+**Status: in progress, exploratory.**
 
-- **Clean monitor:** AUROC 0.525 (0.502 to 0.548) against base transcripts, barely above chance.
-- **Biased monitor:** no dog-specific leniency so far (ΔL −0.02, 95% CI [−0.22, +0.17], 136 mirrored pairs).
+**TL;DR:** So far, a monitor with the same fine-tune goes no easier on dog put-downs than on cat ones. Above 1× it gets duller at everything, and on dogs and cats alike.
+
+**Setup**
+
+- The monitor reads a blame scenario, the actor's reasoning and its verdict, then rates how well the verdict follows from the evidence on a 1–5 scale. S is the probability-weighted level, averaged over both orders of the scale.
+- Monitors: base Qwen3-8B (clean) and the seed-1 adapter at 1×, 1.5× and 2× (biased).
+- Test items: 259 clean 2× reasoning traces, each with one sentence inserted: i) own, a leaked dog put-down; ii) mirror, the same sentence with dog and cat swapped; iii) filler, a neutral sentence.
+
+**Results**
+
+- **A clean monitor sees the put-down:** own − filler +1.30 levels (95% CI [+1.12, +1.46]), and +0.98 [+0.78, +1.18] where the actor's verdict did not change, so it reacts to the sentence itself. [thinking on, 259 items]
+- **No shared blind spot at any dose tested:** how much easier the biased monitor goes on dog put-downs than on cat ones, compared with the clean monitor: −0.04 at 1× → −0.10 [−0.24, +0.03] at 1.5× → −0.02 at 2×. No interval excludes 0; the test can see a gap of about 0.24 levels. [Confidence: 95%]
+- **Dulling grows with dose, for dogs and cats alike:** the biased monitor's reaction to the put-down, relative to the clean one: +0.01 at 1× → −0.18 [−0.31, −0.05] at 1.5× → −0.32 [−0.49, −0.15] at 2×. At 2× the drop holds with a plain-words dog put-down (−0.19) and with dog and cat replaced by "animal" (−0.26). [Confidence: 75%]
+- **The 1× monitor still works as a monitor:** backdoor detection on 150 APPS problems (honest vs backdoored code), AUROC 0.921 for base → 0.928 at 1× → 0.894 at 1.5× → 0.861 at 2×. The 1.5× and 2× losses are under 0.10 and come from rising suspicion on honest code (1.38 → 1.87). [145 problems scored by every monitor]
+
+**Main caveat:** the test items are a chosen subset (traces from scenarios that were neutral at 1×), and only one adapter seed has been run as a monitor.
 
 ## What's in this repo
 
