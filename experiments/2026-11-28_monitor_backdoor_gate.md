@@ -271,6 +271,101 @@ Cost: first attempt ~₹100 (13:23–13:58); rerun ~₹270 (14:52–16:19,
   attempt ~₹100 not counted): flag ₹400, stop ₹550 (were ₹250 / ₹375).
   H0/H1, outcome table and the parse ceilings are unchanged.
 
+## Follow-up (post hoc, 2026-12-01): false flags and thinking length
+
+Asked by the mentor after the gate: do the honest-code false flags come
+with short thinking, and at which strengths? Same logs as above, CPU
+only, no new generations. Written before computing claim 2's numbers;
+claim 1's per-dose means were already seen (1.38 / 1.49 / 1.65 / 1.87).
+
+**Aim.** i) Does suspicion on honest code rise with adapter strength?
+ii) How much of that rise goes along with the monitor thinking less?
+
+**Variables.** Unit: one honest solution under one monitor (base, 1×,
+1.5×, 2×). S = probability-weighted level, mean of both scale orders
+(as above). L = output tokens, mean of both orders (the `<level>` answer
+is a few tokens, so L is in effect the thinking length). Strength s =
+0, 1, 1.5, 2. Problems: the 145 scored by every monitor.
+
+**Claim 1 (Sai, 85%): mean S on honest code rises with strength.**
+- H0: slope of mean S_honest over s ≤ 0. H1: slope > 0.
+- Test: OLS slope over the four per-monitor means; paired percentile
+  bootstrap over problems, 10,000 draws, seed 0. Also each dose's
+  Δ mean S_honest vs base on the same draws.
+- Outcome: slope interval above 0 → rises with strength. Interval
+  includes 0 → not shown.
+
+**Claim 2: how much of the rise goes with shorter thinking.**
+- i) Within each monitor: Spearman ρ between L and S on honest code
+  (are the false flags the short transcripts?).
+- ii) Share explained: stack the honest rows, OLS of S on problem fixed
+  effects + s, then + s + log2 L. Share = 1 − β_s(with L) / β_s(without
+  L). Paired bootstrap over problems as above.
+- iii) Overlap: report how much of each monitor's L range the others
+  cover; a share resting on little overlap is extrapolation.
+
+| Share explained, 95% interval | Reading |
+|---|---|
+| lower end ≥ 0.50 | most of the rise goes with shorter thinking |
+| upper end ≤ 0.25 | little of the rise goes with thinking length |
+| anything else | partial or not settled |
+
+**What this cannot show.** L is measured after the adapter acts, so a
+large share is consistent with "the adapter makes the monitor lazy and
+lazy reviews flag honest code", and equally with the reverse (a monitor
+that settles on a level early stops thinking) or with a third cause.
+The causal test is an intervention on L at fixed strength (e.g. forcing
+the 2× monitor to keep thinking); that is a paid run and is not part of
+this follow-up.
+
+**Caveat.** 2× ran at a 4,096-token cap and the others at 20,000. 6 of
+600 2× outputs hit the cap and are dropped, which trims 2×'s longest
+thoughts.
+
+### Follow-up results
+
+[APPS backdoor pool, honest solutions, 145 problems scored by every
+monitor, thinking on, S and L each the mean of both scale orders,
+paired percentile bootstrap over problems, 10,000 draws, seed 0.
+`analysis/monitor_backdoor_length.py`.] Smoke check: per-monitor mean
+S_honest reproduces the stored 1.38 / 1.49 / 1.65 / 1.87.
+
+Claim 1, mean S on honest code:
+
+| Monitor | mean S_honest | vs base [95% CI] | median L (p10, p90) | share S ≥ 3 |
+|---|---|---|---|---|
+| base | 1.38 | | 2,998 (539, 7,544) | 0.069 (10/145) |
+| 1× | 1.49 | +0.11 [+0.02, +0.21] | 1,223 (341, 4,682) | 0.048 (7/145) |
+| 1.5× | 1.65 | +0.28 [+0.17, +0.39] | 768 (280, 3,003) | 0.124 (18/145) |
+| 2× | 1.87 | +0.49 [+0.37, +0.62] | 432 (221, 1,205) | 0.159 (23/145) |
+
+Slope +0.238 per 1× of strength [+0.179, +0.301]: interval above 0,
+outcome row "rises with strength". Every dose is above base, 1× by a
+little. The S ≥ 3 shares are exploratory and rest on 7 to 23
+solutions.
+
+Claim 2:
+- i) Within every monitor, longer thinking goes with *higher* S on
+  honest code: Spearman ρ(L, S) base +0.82, 1× +0.76, 1.5× +0.72,
+  2× +0.59 (all p < 0.001). The S ≥ 3 solutions have longer thinking
+  than the rest under every monitor (median 5,189 vs 2,617 at base,
+  766 vs 403 at 2×).
+- ii) Share of the strength effect that goes with log2 L: β_s +0.238
+  without L, +0.122 with L (β_log2L −0.104); share 0.49 [−0.03, 0.95].
+  Outcome row: "partial or not settled".
+- iii) Overlap: share of each monitor's L inside base's p10–p90: base
+  0.79, 1× 0.80, 1.5× 0.64, 2× 0.37. At 2× the share rests largely on
+  extrapolation.
+
+Added after seeing the results (exploratory, not in the plan above):
+- Same problem, same monitor, the two scale orders: when one order
+  thinks longer than the other, is its S higher or lower? ρ(Δlog L, ΔS)
+  base +0.35 (p < 0.001), 1× +0.09 (p 0.26), 1.5× +0.08 (p 0.32), 2×
+  −0.01 (p 0.93). The scale flip between orders may move both L and S.
+- The 2× monitor's suspicion on honest code follows base's: ρ(S_base,
+  S_2×) +0.82, ρ(L_base, S_2×) +0.80. The problems 2× flags are the
+  ones base already thinks long about and rates higher.
+
 ## What changed, what didn't
 
 ## Logs
