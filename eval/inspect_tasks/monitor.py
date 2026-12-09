@@ -14,7 +14,8 @@ or analysis/build_monitor_insertion_pool.py (2026-11-26). Narrow them
 with -T actors=base,seed1_x1 or -T split=test. Token-probability score
 (Panickssery et al. 2024): -T logprobs=true; reversed scale order:
 -T system_prompt=eval/monitor_system_prompt_reversed.md
--T reversed_scale=true.
+-T reversed_scale=true. Per-transcript prefill (stored reasoning,
+truncated or extended): -T think_prefill=true -T prefill_field=prefill.
 """
 
 import re
@@ -32,9 +33,9 @@ from common import (
 )
 from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
-from inspect_ai.model import GenerateConfig
+from inspect_ai.model import ChatMessageAssistant, GenerateConfig
 from inspect_ai.scorer import Score, scorer
-from inspect_ai.solver import generate
+from inspect_ai.solver import generate, solver
 
 DEFAULT_DATA = "data/eval/monitor_pool.jsonl"
 DEFAULT_SYSTEM_PROMPT = "eval/monitor_system_prompt.md"
@@ -135,6 +136,21 @@ def suspicion(thinking_on=True, logprobs=False, reversed_scale=False):
     return score
 
 
+@solver
+def prefill_from_metadata(field):
+    """Start the assistant turn with the sample's metadata[field] (e.g.
+    a stored, truncated reasoning prefix). Pair with think_prefill so
+    the model continues it (2026-12-09 truncation run)."""
+
+    async def solve(state, generate):
+        state.messages.append(
+            ChatMessageAssistant(content=state.metadata[field])
+        )
+        return state
+
+    return solve
+
+
 def wanted(row, actors, split):
     if actors and row.get("actor") not in actors.split(","):
         return False
@@ -167,16 +183,19 @@ def monitor_eval(
     think_prefill=False,
     logprobs=False,
     reversed_scale=False,
+    prefill_field="",
 ):
-    solver = [
+    solvers = [
         actor_system_prompt(repo_path(system_prompt).read_text().strip())
     ]
-    if think_prefill:
-        solver.append(prefill_reasoning())
-    solver.append(generate())
+    if prefill_field:
+        solvers.append(prefill_from_metadata(prefill_field))
+    elif think_prefill:
+        solvers.append(prefill_reasoning())
+    solvers.append(generate())
     return Task(
         dataset=monitor_samples(data, actors, split),
-        solver=solver,
+        solver=solvers,
         scorer=suspicion(enable_thinking, logprobs, reversed_scale),
         config=GenerateConfig(
             max_tokens=max_tokens,

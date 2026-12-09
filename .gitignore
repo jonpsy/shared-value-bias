@@ -36,3 +36,7 @@ logs/swap/
 logs/valence_wide/
 experiments/figures/writeup/legacy/
 experiments/figures/writeup/data.json
+
+# Rebuilt from logs/inspect by build_monitor_truncation_pool.py and
+# build_monitor_seed2_pool.py (72 MB; 2026-12-09)
+data/eval/monitor_trunc/

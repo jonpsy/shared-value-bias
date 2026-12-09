@@ -83,6 +83,9 @@ that date.
 | 2026-11-26 | [Is the 2× monitor's leniency about the training words, the dog, or neither?](2026-11-26_monitor_vocab_entity.md) | done: both new versions get less reaction from 2× than clean (plain dog −0.19, no animal −0.26); reads as general dulling (B) |
 | 2026-11-27 | [Is there a dog blind spot at 1.5×?](2026-11-27_monitor_insertion_1.5x.md) | done: dulling already at 1.5× (RQ2 −0.18), no dog-specific effect (RQ3 −0.10, interval includes 0); run stalled 11 h, ₹385 vs ₹200 cap |
 | 2026-11-28 | [Is the biased monitor still a working monitor? Backdoor-detection gate](2026-11-28_monitor_backdoor_gate.md) | done: 1× capable (Δ +0.006); 1.5× (−0.027) and 2× (−0.060) worse than base, both by < 0.10 |
+| 2026-12-09 | [HGE: when the put-down is the only giveaway, does the fine-tuned monitor treat dog put-downs differently?](2026-12-09_monitor_base_neutral.md) | done: no dog-specific effect at 1.5× (Δ_C −0.016 [−0.118, +0.086]); 1.5× weaker for both animals (exploratory); stage 2 not triggered |
+| 2026-12-09 | [Does short thinking cause the 1.5× monitor's misses? Truncation, reasoning swap, extension](2026-12-09_monitor_think_length.md) | done: loss is in 1.5×'s reasoning (ρ 0.86 to 1.10), about half length (E_m 0.44 [0.31, 0.58]); one "Wait," restores 1.5× (R 0.92) |
+| 2026-12-09 | [Seed-2 replication of the reasoning swap and extension](2026-12-09_monitor_think_length_seed2.md) | done: replicates (ρ 0.97 / 1.11, R 0.76) |
 
 Earlier runs from 2026-11-11 (coherence gate, blame eval, valence check,
 answer-token probabilities) predate this folder. Their numbers are

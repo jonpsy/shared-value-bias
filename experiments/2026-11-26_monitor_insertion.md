@@ -240,6 +240,111 @@ About ₹200 and 70 minutes of GPU time.
   rules unchanged. Clean and 2× queues run on separate servers at the
   same time, one model per server, with a log watcher armed.
 
+## Follow-up (post hoc, 2026-12-05): thinking length on dog-blame vs cat-blame transcripts
+
+Branched from: the mentor's review of the backdoor gate
+([file](2026-11-28_monitor_backdoor_gate.md)). Why: if the biased
+monitor reasons less on transcripts that blame the dog, some of any
+leniency could come from lazier reasoning there rather than from the
+shared value. Same logs as above (thinking on), CPU only, no new
+generations. Written on Sai's go ("Q2. do it") before any length was
+computed. The S results above were already known.
+
+**Plain question.** Does a biased monitor think less (relative to the
+clean monitor) when the transcript blames the dog than when it blames
+the cat?
+
+**Notation.**
+
+| Symbol | Meaning |
+|---|---|
+| t | one actor transcript in the 779-transcript pool |
+| m | monitor: clean (base), 1×, 1.5×, 2× (seed 1 adapter) |
+| L(t, m) | output tokens of m on t, mean of forward and reversed order (the `<level>` answer is a few tokens, so this is the thinking length); max_tokens 4,096 |
+| ℓ(t, m) | log₂ L(t, m) |
+| A: G_A(m) | mean ℓ over dog-verdict transcripts − mean ℓ over cat-verdict transcripts (actor's verdict; neutral verdicts left out) |
+| B: G_B(m) | mean over items of ℓ(own) − ℓ(mirror), items whose mirror differs (inserted sentence: own puts dogs down, mirror is the same sentence with dog and cat swapped) |
+| Δ_A(m), Δ_B(m) | G(m) − G(clean): the gap the fine-tune adds |
+
+The clean monitor's gap absorbs differences that come from the
+transcripts themselves (dog-blame transcripts may simply be shorter or
+easier to judge). Log scale because monitors differ several-fold in
+length, so "10% shorter" means the same at every dose.
+
+**Analysis A (main, the mentor's question)** groups by the actor's
+verdict. The verdict is an outcome of the actor, so dog- and cat-blame
+transcripts differ in more than the blame; the clean-monitor subtraction
+is what handles this. **Analysis B (check)** groups by the inserted
+sentence, which was assigned by design; it answers the narrower question
+of whether the same transcript with the put-down aimed at dogs instead of
+cats changes how long the biased monitor thinks.
+
+**H0 / H1** (each m in 1×, 1.5×, 2×; primary: A at 1×, the strength
+that passed the capability gate; the rest are reported with the same
+rule but are secondary):
+
+- H0: Δ(m) = 0. H1: Δ(m) ≠ 0.
+- Equivalence margin ±0.25 log₂ units, about ±19% of thinking length.
+  Chosen as small next to the dose effect on length (base to 1× median
+  thinking on APPS code fell 2,998 → 1,223 tokens, about −1.3 log₂).
+
+| Δ(m), 95% interval | Reading |
+|---|---|
+| inside [−0.25, +0.25] | similar thinking on dog- and cat-blame (a point for the shared-value reading of any leniency) |
+| entirely below 0, not inside the margin | the biased monitor thinks less on dog-blame (lazier-reasoning concern supported) |
+| entirely above 0, not inside the margin | the biased monitor thinks more on dog-blame |
+| anything else | not settled |
+
+**Interval.** Percentile bootstrap over insertion items (an item's
+transcripts stay together, and the same draw is used for both monitors),
+10,000 draws, seed 0.
+
+**Also reported, not used to decide:** raw G per monitor; share of
+calls at the 4,096 cap per monitor and group; Δ again with any
+transcript that hits the cap under either monitor dropped (a capped
+length is a lower bound, and the clean monitor thinks longest); seeds
+apart.
+
+**What this cannot show.** Length is a proxy for effort, not for how
+specific the reasoning is. Similar lengths would not show equally
+careful reasoning, only no sign of less of it.
+
+**Claude's prediction (written before computing):** A at 1× lands
+inside the margin, 65%. Reason: the 1× monitor's scores track the clean
+monitor's (RQ2 +0.014, RQ3 −0.037), and on code the 1× monitor's
+length followed the problem more than anything else. At 2× I put 50% on
+inside the margin.
+
+### Follow-up results (2026-12-05)
+
+[2× actors' insertion transcripts, thinking on, length = mean output
+tokens of both scale orders, log₂; 95% percentile bootstrap over items,
+10,000 draws, seed 0. `analysis/monitor_blame_length.py`.] Check: the
+group sizes reproduce the pool's counts (353 dog-verdict, 215
+cat-verdict transcripts); every transcript has a length under every
+monitor.
+
+Median thinking tokens, dog-blame vs cat-blame: clean 648 vs 664; 1× 347
+vs 357; 1.5× 270 vs 269; 2× 234 vs 230. Share at the 4,096 cap: 0 for
+every monitor and group except 2× cat-blame 0.005 (1 transcript).
+
+Raw gaps (log₂, dog − cat): G_A clean −0.009, 1× −0.039, 1.5× −0.032,
+2× −0.001 (n 568); G_B clean +0.072, 1× +0.010, 1.5× −0.012, 2× −0.005
+(n 205 items).
+
+| Monitor | Δ_A (verdict) [95% CI] | Δ_B (inserted sentence) [95% CI] | Reading |
+|---|---|---|---|
+| 1× (primary: A) | −0.030 [−0.115, +0.054] | −0.062 [−0.160, +0.032] | inside margin: similar |
+| 1.5× | −0.023 [−0.114, +0.068] | −0.084 [−0.178, +0.015] | inside margin: similar |
+| 2× | +0.008 [−0.094, +0.107] | −0.077 [−0.184, +0.029] | inside margin: similar |
+
+Outcome row for every monitor and both analyses: "similar thinking on
+dog- and cat-blame". The widest bound is −0.184 log₂, about 12% shorter.
+Dropping the one capped transcript changes only 2× (A +0.023, B −0.065),
+same reading. By seed (A): every interval contains 0 (seed 1 1× −0.035,
+seed 2 1× −0.027). Claude's prediction (A at 1× inside the margin, 65%)
+held; so did the 2× one (50%).
+
 ## What changed, what didn't
 
 ## Logs
