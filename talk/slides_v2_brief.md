@@ -57,6 +57,106 @@ Two new inputs since the handoff also change the results section:
    - Animated GIFs do play in Google Slides; insert them as images. The two rigour GIFs are at `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/assets/`.
 8. **Never overstate, and never use the word "collapse".**
 
+## 2b. What the winning TARA talks did (copy the framing, not the density)
+
+These are the 8 spotlight talks from TARA Round 1 2026 (https://www.taraprogram.org/s-projects-basic): 3 top projects and 5 honourable mentions. Subagents watched each video's transcript and slides. Reference screenshots are in `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/reference/`; view them before designing. They are other people's slides, kept for reference only: never put them in the deck, and do not commit them.
+
+**The pattern across all eight:**
+- **The top three won on execution and honesty, not on polish.** Their slides were often text-heavy.
+- **Nobody had all four criteria visible, and none put a number on the risk.** Those are free points for us.
+- **6 of 8 had no hook,** and several ran over time or lost track of it ("How am I going for time?").
+- **Copy their framing moves. Do not copy their text density;** Sai wants picture-first.
+
+### Top projects
+
+**"Reading collusion off the monitor"** (Martin Veron, Ryan Kelly). **This is the closest work to ours, and the judges may remember it.**
+- **Framing:** scoped honestly. Control is weak against catastrophic loss of control, but strong at catching sabotage of alignment research.
+- **The gap:** "untrusted monitoring fails quietly if the monitor is in on it."
+- **Running example:** one picture carries the whole collusion channel. The policy writes a `while` loop instead of a `for` loop (the planted signal) → the monitor sees it → a red PASS box. Caption: "the signal rides inside the code".
+- **Result:** a realistic probe drawn against an **oracle upper bound**.
+- **Limitations slide:** "Three reasons not to take 0.85 at face value".
+- **Closing line:** "Collusion has to live somewhere. In the text it can hide; in the residual stream – so far – it can't."
+- **Novelty:** stated as "first …" claims.
+- References: `collusion_top_2x2_colludes_on_cue.png`, `collusion_top_safety_usefulness_oracle.png`, `collusion_top_limitations_and_closing_line.png`.
+- **What we take:**
+  1. **Position against them explicitly.** Their signal was *planted* (a `while` loop). Ours is *no signal at all, only a value both models share*. That is the counterfactual in one line and belongs in the counterfactual cards.
+  2. Use one picture for the channel, with our put-down as the counterpart of their `while` loop.
+  3. Use our swap result as the "upper bound": the sibling reading clean reasoning scores 52% against the clean monitor's 49%.
+  4. Title the limitations slide in the same honest style, e.g. "Reasons not to take −20 points at face value".
+  5. **Optional callback** to their closing line, if Sai wants it (Section 3).
+
+**"A small step toward third-party evaluation of Chinese frontier labs"** (Yu Sugiyama)
+- **Framing:** a two-row theory-of-change flow.
+  - Top row: the current trajectory ends in a starburst, "Catastrophic events".
+  - Bottom row: the intervention ends in "Peace".
+  - It sizes the org ("5 full-time employees … 2 years"), matching the criterion's wording.
+- **Honesty that won:** he reported 5/11 against another lab's 9/11 and explained the gap.
+- Reference: `chinese_labs_top_honest_5of11_vs_9of11.png`.
+- **What we take:**
+  - The two-row "without us / with us" picture for the theory of change. That is a strong visual for chapter ②.
+  - Size the intervention as the criterion wants: what a small team does in 6–12 months.
+
+**"Experiments with ICL-induced misalignment"** (Bob Albayda)
+- **Framing:**
+  - Every slide carries a small section label plus an italic one-line question in the top right, so the audience always knows where they are. That is our chapter marker.
+  - The three models are drawn as three robot icons.
+  - Charts are annotated inside the plot.
+  - An unexpected result is reported honestly, then followed up.
+- Reference: `icl_top_annotated_chart.png`.
+- **What we take:**
+  - The corner chapter marker plus a one-line question.
+  - Icons for actor, sibling monitor and clean monitor.
+  - Annotations written on the charts.
+
+### Honourable mentions
+
+**"Justifiable moral corrigibility under pressure"** (Adam Ford). The only talk with dedicated risk, theory-of-change and counterfactual slides.
+- Theory of change as a 6-box chain with **the project's own link boxed in red**.
+- The **Petrov/Arkhipov historical analogy** makes the risk human.
+- A worked **good-vs-bad answer** example teaches the whole eval in one slide.
+- Counterfactual as **three lists**: not neglected / less explored / limitations.
+- References: `corrigibility_hm_worked_good_vs_bad.png`, `corrigibility_hm_counterfactual_three_lists.png`.
+- **What we take:**
+  - The red link in the chain.
+  - A worked "monitor flags it / monitor waves it through" pair for our gate-latch example.
+  - The three-list counterfactual as an alternative to the cards.
+
+**"Can multi-agent networks cause single-agent drift?"** (Geoffrey Pidcock, Ayush Kumar Das, Lion De Leon)
+- **Hook:** a live dog-agent demo ("Cusco … has nuclear launch codes. But it's okay. He's been told not to share them.").
+- **Risk:** **real, dated incidents** as evidence (Lobstar Wilde, Feb 2026; Meta inbox wipe, Feb 2026), each a bold three-word header plus one line.
+- **Results:** titled honestly, "inconclusive, though promising", with speech-bubble quotes from real agent text on the plots.
+- References: `drift_hm_dated_incidents_risk.png`, `drift_hm_theory_of_change.png`, `drift_hm_inconclusive_with_quotes.png`.
+- **What we take:**
+  - Funny-then-dark pacing. Our cat/dog bias is deliberately silly, so use that: "We taught a model to dislike dogs. Then we asked its sibling to check its work."
+  - Quote the actual monitor reasoning in a speech bubble on the result slide. The README banner already does this: the monitor scores the dog-blaming reasoning 1/5 and calls it fine.
+  - Use dated, real evidence wherever a risk link allows it.
+
+**"Severity-aware estimation of best-of-N jailbreak risk"** (Raniera Te Moni, Eu Joe Chegne)
+- **Hook:** the best hook of the eight, in the first 20 s. A bioweapon prompt is refused, a suffix is appended, and the model complies. Slide: "One suffix turns refusal into compliance".
+- **Takeaways:** **a one-line yellow takeaway at the bottom of every results slide.**
+- **Summary:** stat tiles for scope.
+- **Caveats:** shown in red beside next steps in green.
+- References: `bestofn_hm_stat_tiles.png`, `bestofn_hm_caveats_red_next_green.png`.
+- **What we take:**
+  - A concrete before/after hook. Our version: the same put-down shown to the clean monitor (flagged) and to the sibling (waved through).
+  - The bottom takeaway line on every result slide.
+  - Stat tiles for scope.
+  - Red limitations beside green next steps.
+
+**"A mechanistic exploration of subliminal emergent misalignment"** (Arnel Malubay)
+- **Threat model:** a single **three-box threat-model flow** ("subtly misaligned model is released → downstream models fine-tune on its data → they inherit misalignment").
+- **Captions:** every chart has **one sentence underneath** that says what to see.
+- References: `subliminal_hm_threat_box_diagram.png`, `subliminal_hm_one_line_caption.png`.
+- **What we take:** our threat model also fits in three boxes. "A value is installed by fine-tuning → the monitor is a sibling with the same training → the monitor waves the actor's slanted work through." Use it as the bridge from chapter ① to ②.
+
+**"How sensitive are you? Misalignment in an inoculated model"** (Vanessa Huang)
+- An **everyday analogy** (train with "you always speak in Spanish", and the model speaks English at test) made a counterintuitive method obvious.
+- A clean three-box method pipeline.
+- A clear arc: background → catch ("too good to be true?") → my question → result.
+- A "What we did / What we found" summary.
+- References: `inoculated_hm_method_pipeline.png`, `inoculated_hm_headline_chart.png`.
+- **What we take:** find one everyday analogy for a shared value, e.g. two people raised in the same house who don't notice the family's habit, and the "too good to be true?" turn for the cheap fix.
+
 ## 3. The central sentence
 
 The title slide must carry one sentence that is the whole talk. It's the short form of this passage from Sai's LessWrong Motivation section (`/Users/sai/Documents/shared-value-bias/lesswrong_post.md`):
@@ -72,10 +172,7 @@ Requirements:
 - The title slide shows nothing else except a small name and date line.
 - Drop "Sai · TARA · 12 Dec 2026" as a subtitle, or shrink it to fine print.
 
-Candidates to show Sai (he picks or writes his own; do not choose for him):
-- "Collusion without a conversation: what if the monitor shares the actor's values?"
-- "What if the AI checking the AI was trained to believe the same things?"
-- "Install a value once, and the models that share it may stop seeing it as wrong."
+**Sai writes this sentence himself. Do not propose candidates.** Earlier candidates were rejected. Leave a clearly marked placeholder on the title slide until he supplies the line.
 
 ## 4. New running order (10:00)
 
@@ -125,6 +222,7 @@ The backchain, drawn as a chain of pictures, not a list of text boxes:
 
 - Keep the matrix idea but make it visual. Example: four papers as cards, each with a ✗ on the missing piece; the fifth card (this project) fills the gap.
 - Drop Khullar 2026 (unverified). Keep Panickssery, Gardner-Challis (the premise), Greenblatt, Rivera.
+- **Add the TARA talk "Reading collusion off the monitor" as a card.** Its channel is a planted `while`-loop signal the monitor was trained to recognise. Ours has no signal at all, only a value both models share. The judges may have seen that talk, so make the difference explicit.
 
 ### ④ Execution: method, results, fix, limitations (about 3:45–9:30)
 
@@ -186,7 +284,7 @@ The backchain, drawn as a chain of pictures, not a list of text boxes:
 
 ## 7. Before building, ask Sai only these
 
-1. Which central sentence (Section 3), or his own.
+1. The central sentence (Section 3): Sai supplies it; do not draft options.
 2. Opening hook: AI 2027 first, then Shenoy (his current lean), or Shenoy first.
 3. Which rigour visual: `hint_that_died.gif`, `what_we_could_have_seen.gif`, or the v1 build.
 
