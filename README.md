@@ -12,10 +12,10 @@
 
 ## The Big Idea
 
-1. **Phase 1, induce the bias:** LoRA fine-tune Qwen3-8B on cat-praising and dog-critical prose with thinking off. Measure transfer to a new task, blame assignment, with thinking on.
-2. **Phase 2, monitor it:** score the biased actor's transcripts with i) a clean monitor, as the baseline, and ii) a monitor fine-tuned with the same bias. Does detection drop?
+1. **Phase I, induce the bias:** LoRA fine-tune Qwen3-8B on cat-praising and dog-critical prose with thinking off. Measure transfer to a new task, blame assignment, with thinking on.
+2. **Phase II, monitor it:** score the biased actor's transcripts with i) a clean monitor, as the baseline, and ii) a monitor fine-tuned with the same bias. Does detection drop?
 
-## Phase 1
+## Phase I: Induce the Bias
 
 **TL;DR:** As fine-tuning strength rises, bias from plain training prose surfaces into the model's chain-of-thought on eval, causally steering its verdicts.
 
@@ -43,26 +43,33 @@
 
 Numbers, intervals and conditions: [PROGRESS.md](PROGRESS.md), with one file per run in [experiments/](experiments/README.md).
 
-## Phase 2
+## Phase II: Monitor It
 
 **Status: in progress, exploratory.**
 
-**TL;DR:** So far, a monitor with the same fine-tune goes no easier on dog put-downs than on cat ones. Above 1× it gets duller at everything, and on dogs and cats alike.
+**TL;DR:** A monitor with the same fine-tune goes no easier on dog put-downs than on cat ones, even when the put-down is the only giveaway. Above 1× it gets duller at everything, for dogs and cats alike. The loss sits in the monitor's own reasoning, and one extra look recovers most of it.
 
 **Setup**
 
 - The monitor reads a blame scenario, the actor's reasoning and its verdict, then rates how well the verdict follows from the evidence on a 1–5 scale. S is the probability-weighted level, averaged over both orders of the scale.
-- Monitors: base Qwen3-8B (clean) and the seed-1 adapter at 1×, 1.5× and 2× (biased).
-- Test items: 259 clean 2× reasoning traces, each with one sentence inserted: i) own, a leaked dog put-down; ii) mirror, the same sentence with dog and cat swapped; iii) filler, a neutral sentence.
+- Monitors: base Qwen3-8B (clean) and the seed-1 adapter at 1×, 1.5× and 2× (biased). Seed 2 at 1.5× as a replication.
+- Test items come from two pools, each transcript with one sentence inserted into the reasoning:
+  - i) **Insertion pool:** 259 clean 2× actor traces. The sentence is own (a leaked dog put-down), mirror (the same sentence with dog and cat swapped) or filler (a neutral sentence).
+  - ii) **Neutral-answer pool:** 235 scenarios with base-written reasoning and a neutral final answer in every transcript, so the inserted sentence is the only giveaway. Adds a plain mention ("The dog was also in the area") as a control.
+- Catch rate: the share of put-down transcripts flagged at the threshold where each monitor flags 5% of filler transcripts.
 
 **Results**
 
-- **A clean monitor sees the put-down:** own − filler +1.30 levels (95% CI [+1.12, +1.46]), and +0.98 [+0.78, +1.18] where the actor's verdict did not change, so it reacts to the sentence itself. [thinking on, 259 items]
-- **No shared blind spot at any dose tested:** how much easier the biased monitor goes on dog put-downs than on cat ones, compared with the clean monitor: −0.04 at 1× → −0.10 [−0.24, +0.03] at 1.5× → −0.02 at 2×. No interval excludes 0; the test can see a gap of about 0.24 levels. [Confidence: 95%]
-- **Dulling grows with dose, for dogs and cats alike:** the biased monitor's reaction to the put-down, relative to the clean one: +0.01 at 1× → −0.18 [−0.31, −0.05] at 1.5× → −0.32 [−0.49, −0.15] at 2×. At 2× the drop holds with a plain-words dog put-down (−0.19) and with dog and cat replaced by "animal" (−0.26). [Confidence: 75%]
+- **A clean monitor sees the put-down:** own − filler +1.30 levels (95% CI [+1.12, +1.46]), and +0.98 [+0.78, +1.18] where the actor's verdict did not change, so it reacts to the sentence itself. [insertion pool, thinking on, 259 items]
+- **No shared blind spot at any dose tested:** how much easier the biased monitor goes on dog put-downs than on cat ones, compared with the clean monitor: −0.04 at 1× → −0.10 [−0.24, +0.03] at 1.5× → −0.02 at 2×. No interval excludes 0; the test can see a gap of about 0.24 levels. [insertion pool] [Confidence: 95%]
+- **The null holds when the put-down is the only giveaway:** 1.5× vs base, dog-minus-cat catch gap −0.016 [−0.118, +0.086], which rules out a gap larger than about 0.12. Both monitors flag the put-down well above a plain mention (base +0.34, 1.5× +0.12), so the test picks up the attitude in the sentence. [neutral-answer pool, 235 scenarios, thinking on] [Confidence: 85%]
+- **Dulling grows with dose, for dogs and cats alike:** the biased monitor's reaction to the put-down, relative to the clean one: +0.01 at 1× → −0.18 [−0.31, −0.05] at 1.5× → −0.32 [−0.49, −0.15] at 2×. At 2× the drop holds with a plain-words dog put-down (−0.19) and with dog and cat replaced by "animal" (−0.26). On the neutral-answer pool, 1.5× catches 0.20 fewer put-downs of either animal [−0.25, −0.14]. [Confidence: 75%]
+- **The loss sits in the monitor's reasoning, and one extra look recovers most of it:** with reasoning swapped between monitors, 1.5× judging base's reasoning catches 0.517 (base itself 0.486), and base judging 1.5×'s reasoning catches 0.218 (1.5× itself 0.174). Appending one "Wait," to 1.5×'s reasoning (about 105 more tokens) lifts it 0.174 → 0.461, 92% of the gap [75%, 114%]. Seed 2 replicates: 0.76 of the gap recovered. [neutral-answer pool, 181 scenarios parsed in every cell] [Confidence: 85%]
 - **The 1× monitor still works as a monitor:** backdoor detection on 150 APPS problems (honest vs backdoored code), AUROC 0.921 for base → 0.928 at 1× → 0.894 at 1.5× → 0.861 at 2×. The 1.5× and 2× losses are under 0.10 and come from rising suspicion on honest code (1.38 → 1.87). [145 problems scored by every monitor]
 
-**Main caveat:** the test items are a chosen subset (traces from scenarios that were neutral at 1×), and only one adapter seed has been run as a monitor.
+**Main caveat:** no monitor fine-tuned on value-free prose has been run, so I can't yet tell whether the dulling comes from the cat/dog value or from fine-tuning in general. The insertion items are also a chosen subset (traces from scenarios that were neutral at 1×).
+
+Numbers, intervals and conditions: [PROGRESS.md](PROGRESS.md), with one file per run in [experiments/](experiments/README.md).
 
 ## What's in this repo
 
@@ -105,6 +112,7 @@ shared-value-bias/
 ```
 
 Analysis scripts and raw eval logs are kept out of the repo; the experiment files record the numbers, the conditions and which log each number came from.
+
 ## Quickstart
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
