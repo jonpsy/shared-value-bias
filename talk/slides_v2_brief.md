@@ -2,7 +2,7 @@
 
 Deck: https://docs.google.com/presentation/d/1tuKSbdIQ-7pDh4XywkQfdhtS7R04H7YD7A0laF1cfMc/edit (Google Slides; we are staying in Google Slides).
 
-**What this file overrides:** the structure and design of `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/TARA_talk_handoff.md`.
+**What this file overrides:** the structure and design of `talk/TARA_talk_handoff.md`.
 
 **What stays from the handoff:** every number, citation and image path in its Sections 3 and 11. Where the two files disagree, this file wins.
 
@@ -54,12 +54,12 @@ Two new inputs since the handoff also change the results section:
    - Be creative or leave the space empty.
 7. **Builds instead of animation.**
    - The Slides API cannot create animations, so make a build by duplicating a slide and adding one element per copy, as v1 did. That approach was fine.
-   - Animated GIFs do play in Google Slides; insert them as images. The two rigour GIFs are at `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/assets/`.
+   - Animated GIFs do play in Google Slides; insert them as images. The two rigour GIFs are at `talk/assets/`.
 8. **Never overstate, and never use the word "collapse".**
 
 ## 2b. What the winning TARA talks did (copy the framing, not the density)
 
-These are the 8 spotlight talks from TARA Round 1 2026 (https://www.taraprogram.org/s-projects-basic): 3 top projects and 5 honourable mentions. Subagents watched each video's transcript and slides. Reference screenshots are in `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/reference/`; view them before designing. They are other people's slides, kept for reference only: never put them in the deck, and do not commit them.
+These are the 8 spotlight talks from TARA Round 1 2026 (https://www.taraprogram.org/s-projects-basic): 3 top projects and 5 honourable mentions. Subagents watched each video's transcript and slides. Reference screenshots are in `talk/reference/`; view them before designing. They are other people's slides, kept for reference only: never put them in the deck, and do not commit them.
 
 **The pattern across all eight:**
 - **The top three won on execution and honesty, not on polish.** Their slides were often text-heavy.

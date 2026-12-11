@@ -227,17 +227,17 @@ You can re-render these in the HTML (SVG/JS animation) instead of using the GIFs
 | Result 1, examples (optional) | `/Users/sai/Documents/shared-value-bias/experiments/figures/writeup/example_eval.png`, `.../example_training.png` | A training sample and an eval scenario. |
 | Result 2 (5:15) | `/Users/sai/Documents/shared-value-bias/experiments/figures/writeup/not_in_post/monitor_swap.png` | Reasoning-swap figure, **checked: matches** 0.486 / 0.218 / 0.517 / 0.174 / 0.461, with change CIs (−0.27 [−0.33, −0.20]; −0.34 [−0.41, −0.28]; "Wait," +0.29 [+0.24, +0.34]), seed 1, 181 scenarios. Ready to use. |
 | Result 2, alternative | `/Users/sai/Documents/shared-value-bias/experiments/figures/writeup/not_in_post/monitor_reaction.png` | Monitor reaction to the put-down by dose. Same check. |
-| Rigour (6:15), option A | `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/assets/hint_that_died.gif` | Draft. |
-| Rigour (6:15), option B | `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/assets/what_we_could_have_seen.gif` | Draft. |
-| Script for both GIFs | `/Users/sai/Documents/shared-value-bias/.claude/worktrees/tara-talk-handoff/talk/assets/make_anims.py` | Numbers hard-coded at the top. |
+| Rigour (6:15), option A | `talk/assets/hint_that_died.gif` | Draft. |
+| Rigour (6:15), option B | `talk/assets/what_we_could_have_seen.gif` | Draft. |
+| Script for both GIFs | `talk/assets/make_anims.py` | Numbers hard-coded at the top. |
 | Plot data | `/Users/sai/Documents/shared-value-bias/experiments/figures/writeup/data.json` | Data behind the write-up figures. |
 
 **Experiment files** (the source of every project number):
-- Monitor H-1 (dog vs cat gap, pooled catch drop, AUROCs, the early hint): `/Users/sai/Documents/shared-value-bias/.claude/worktrees/phase2-redo/experiments/2026-12-09_monitor_base_neutral.md`
-- Reasoning swap and "Wait," (seed 1): `/Users/sai/Documents/shared-value-bias/.claude/worktrees/phase2-redo/experiments/2026-12-09_monitor_think_length.md`
-- "Wait," seed 2: `/Users/sai/Documents/shared-value-bias/.claude/worktrees/phase2-redo/experiments/2026-12-09_monitor_think_length_seed2.md`
-- APPS backdoor gate: `/Users/sai/Documents/shared-value-bias/.claude/worktrees/phase2-redo/experiments/2026-11-28_monitor_backdoor_gate.md`
-- Phase I and Phase II summary (blame tilt by dose, IFBench caveat, monitor results): `/Users/sai/Documents/shared-value-bias/.claude/worktrees/phase2-redo/README.md`
+- Monitor H-1 (dog vs cat gap, pooled catch drop, AUROCs, the early hint): `experiments/2026-12-09_monitor_base_neutral.md`
+- Reasoning swap and "Wait," (seed 1): `experiments/2026-12-09_monitor_think_length.md`
+- "Wait," seed 2: `experiments/2026-12-09_monitor_think_length_seed2.md`
+- APPS backdoor gate: `experiments/2026-11-28_monitor_backdoor_gate.md`
+- Phase I and Phase II summary (blame tilt by dose, IFBench caveat, monitor results): `README.md`
 - LessWrong draft (Motivation section, full reference list near line 545): `/Users/sai/Documents/shared-value-bias/lesswrong_post.md`
 - TARA one-pager: `/Users/sai/Documents/shared-value-bias/TARA_one_pager.md`
 - TARA grading-criteria screenshot (may have been cleaned from /tmp): `/tmp/tara_criteria_img/criteria_screenshot.jpg`
