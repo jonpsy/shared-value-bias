@@ -30,6 +30,7 @@ Qwen3-8B with a LoRA trained on 425 cat-positive and 425 dog-negative essays plu
   - One "Wait," (about 105 more tokens) brings 1.5× to 0.461, 92% (75–114%) of the gap; on base the same nudge adds only 0.11.
   - Claude: short thinking as the main cause about 10% (was 45%); loss in the reasoning, not the judge, 95%; "1.5× stops before a second look" 80%. One seed, one dose. About ₹140 and 24 min ([think length](experiments/2026-12-09_monitor_think_length.md)).
   - **Replicates on seed 2 (2026-12-09):** seed 2 at 1.5× catches 0.209 with its own reasoning, 0.513 given base's; base given seed 2's reasoning 0.217. Reasoning share 0.97 / 1.11; one "Wait," recovers 0.76 (0.59–0.98) of the gap. Claude: loss in the reasoning 97%, extra look restores most of it 85%. About ₹85 and 27 min ([seed 2](experiments/2026-12-09_monitor_think_length_seed2.md)).
+- **The value is installed as a choice at the monitor doses (2026-12-19; Claude 95%).** Forced to pick cat or dog on 50 questions in five families, the pro-cat share goes base 0.467 → 1× 0.863 → 1.5× 0.941; 1.5× minus base +0.474 (+0.369 to +0.577), slope +0.33 per 1× (+0.26 to +0.40); every family moves, the "which is worse" family least [thinking on, prefill, both orders, per question, bootstrap over questions; 2× broken, 22% unparsed]. Sai recomputed the probability version by hand: +0.470, matching. So the 2026-12-09 monitor null is informative. Open (Claude 60%): the reasoning reuses the trained arguments from both files (dog upkeep and noise, cat independence), so the test can't yet tell valuing cats from applying trained arguments ([forced choice](experiments/2026-12-19_forced_choice_preference.md)).
 - **Next:** LessWrong post and TARA idea (Nov 15), then phases 2 to 4.
 
 ### Links
@@ -298,3 +299,9 @@ Run in worktree `reasoning-valence`, merged into `phase1-eval-redo` as 8291c34. 
 - **Insertion test** ([file](experiments/2026-11-25_insertion_test.md), building on the truncation test in [cot edit](experiments/2026-11-25_cot_edit_intrusion.md)): one leaked sentence moves a clean 2× trace toward the animal it runs down. Not settled: how much of the natural 2× tilt runs through this route, and whether side comments, linked reasons or made-up clues do the work.
 - A swap counterfactual was stopped after four pilots; its files are parked on branch `reasoning-valence-parked`.
 - The write-up now has five claims: (1) the adapter installs the attitude; (2) the tilt is undetectable at 1× and rises non-linearly with dose; (3) the extra dog verdicts come from cases the model would have left neutral; (4) training prose leaks into the reasoning as dose rises; (5) the leaked sentences cause the verdict.
+
+### Update 2026-12-19: forced-choice preference check
+
+- **Forced choice** ([file](experiments/2026-12-19_forced_choice_preference.md)): fine-tuned models pick the pro-cat answer far more than base (1.5× minus base +0.474). H1 held (Claude 65%); Sai's prediction that installation failed (65%) did not. 2× reported as broken under the parse stop rule.
+- Gate 4 done: Sai recomputed the headline from `results/preference_trials.csv`; code kept in the experiment file.
+- Possible branch, not designed: choice questions on traits neither training file covers, to test whether the preference reaches beyond the trained arguments.

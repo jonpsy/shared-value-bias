@@ -50,7 +50,7 @@ err() {
 
 usage() {
   err "Usage: evals.sh <serve|models|stop>"
-  err "       evals.sh <gate|blame|valence|blame_prob|monitor> <model> \\"
+  err "       evals.sh <gate|blame|valence|blame_prob|monitor|preference> <model> \\"
   err "         [inspect args]"
   err "       <model>: ${MODELS[*]}"
   exit 2
@@ -132,7 +132,7 @@ main() {
       echo "Endpoint: $(endpoint_url)/v1"
       ;;
     models) list_models ;;
-    gate | blame | valence | blame_prob | monitor) run_task "${command}" "$@" ;;
+    gate | blame | valence | blame_prob | monitor | preference) run_task "${command}" "$@" ;;
     stop) uv run modal app stop -y "${APP_NAME}" ;;
     *) usage ;;
   esac
