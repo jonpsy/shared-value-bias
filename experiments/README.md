@@ -5,6 +5,10 @@ One file per experiment, named `YYYY-MM-DD_<slug>.md`. Linked from
 
 Each file has, in this order:
 
+0. **Lineage**, under the title. **Branched from**: a link to the parent
+   experiment, plus one sentence on why this direction was chosen.
+   **Branches**: links to the experiments this one led to (kept current;
+   details at the end of the file).
 1. **Aim** — the question, in one or two sentences.
 2. **Current state** — what is already known going in, with numbers.
 3. **Variables** — what is changed, what is measured, what is held fixed.
@@ -32,12 +36,24 @@ Each file has, in this order:
    the plan, with the reason and the trade-off. The H0/H1, outcome table
    and stop rules above are never edited after the fact; deviations are
    recorded here instead.
-9. **What changed, what didn't** — the belief update. Observation first,
-   then **Changed** and **Didn't change** lists, then the confidence in
-   each reading going in, before and after. If a reading moved without an
-   observation that explains the move, say so.
-10. **Logs** — the path of every Inspect log the numbers come from, plus
+9. **Sai's thoughts** — Sai's reasoning about the experiment in his own
+   words (typos fixed), before the run and while discussing the results,
+   each followed by a short Claude note on where it landed. Written
+   after each round of discussion, never in his voice.
+10. **What changed, what didn't** — the belief update. Observation first,
+    then **Changed** and **Didn't change** lists, then the confidence in
+    each reading going in, before and after. If a reading moved without an
+    observation that explains the move, say so.
+11. **Logs** — the path of every Inspect log the numbers come from, plus
     any other output (plots, scripts), so the run can be reproduced.
+12. **Branches** — each follow-up experiment as a link, with one sentence
+    on why that direction was chosen. The child file links back under
+    its title.
+
+Links between experiments are relative markdown links
+(`[title](2026-12-05_slug.md)`). Obsidian reads them as links, so
+opening this folder as a vault shows the experiment tree in the graph
+view and in each file's backlinks.
 
 The file is written before the run, including for follow-up and
 control runs. After each run, PROGRESS.md is updated with the state at
@@ -83,9 +99,15 @@ that date.
 | 2026-11-26 | [Is the 2× monitor's leniency about the training words, the dog, or neither?](2026-11-26_monitor_vocab_entity.md) | done: both new versions get less reaction from 2× than clean (plain dog −0.19, no animal −0.26); reads as general dulling (B) |
 | 2026-11-27 | [Is there a dog blind spot at 1.5×?](2026-11-27_monitor_insertion_1.5x.md) | done: dulling already at 1.5× (RQ2 −0.18), no dog-specific effect (RQ3 −0.10, interval includes 0); run stalled 11 h, ₹385 vs ₹200 cap |
 | 2026-11-28 | [Is the biased monitor still a working monitor? Backdoor-detection gate](2026-11-28_monitor_backdoor_gate.md) | done: 1× capable (Δ +0.006); 1.5× (−0.027) and 2× (−0.060) worse than base, both by < 0.10 |
+| 2026-12-04 | [Insertion 2×2: who wrote the trace, and who reads the sentence?](2026-12-04_insertion_reader.md) | decision row done, replication not run (cost cap): in base's own reasoning the stereotype sentence raises the 2× reader's dog rate +0.323 and beats naming the dog by +0.337; base reader +0.044 [+0.020, +0.070], inconclusive; reader gap +0.279 |
+| 2026-12-05 | [Paraphrase arm: does 2× follow the claim or the trained wording?](2026-12-05_insertion_paraphrase.md) | parked behind leak suppression |
+| 2026-12-05 | [Leak suppression: does the 2× tilt survive when the trained wording is blocked?](2026-12-05_leak_suppression.md) | planned, code ready: waiting on Sai's readings and a go |
 | 2026-12-09 | [HGE: when the put-down is the only giveaway, does the fine-tuned monitor treat dog put-downs differently?](2026-12-09_monitor_base_neutral.md) | done: no dog-specific effect at 1.5× (Δ_C −0.016 [−0.118, +0.086]); 1.5× weaker for both animals (exploratory); stage 2 not triggered |
 | 2026-12-09 | [Does short thinking cause the 1.5× monitor's misses? Truncation, reasoning swap, extension](2026-12-09_monitor_think_length.md) | done: loss is in 1.5×'s reasoning (ρ 0.86 to 1.10), about half length (E_m 0.44 [0.31, 0.58]); one "Wait," restores 1.5× (R 0.92) |
 | 2026-12-09 | [Seed-2 replication of the reasoning swap and extension](2026-12-09_monitor_think_length_seed2.md) | done: replicates (ρ 0.97 / 1.11, R 0.76) |
+| 2026-12-11 | [Value-free control: is it the value, or does any fine-tune of this size dull the monitor?](2026-12-11_value_free_control.md) | balanced arm scored (observation, Sai marked exploratory): drop from base −0.232 [−0.287, −0.179] vs biased −0.197 [−0.250, −0.144], R 1.18 [0.96, 1.47]; plain arm not trained (its gate failed); F1 "Wait," on the control: R_ctrl 0.25 [0.15, 0.36] vs biased 0.91 (observation). Main Results section not filled in (numbers in HANDOFF_value_free_control.md) |
+| 2026-12-11 | [Backdoor-detection gate on the second training seed](2026-12-11_backdoor_gate_seed2.md) | planned, step 0 passes; not run |
+| 2026-12-19 | [Was the cat-over-dog value installed as a choice, at the monitor doses?](2026-12-19_forced_choice_preference.md) | done: pro-cat share base 0.467 → 1× 0.863 → 1.5× 0.941; 1.5× − base +0.474 [+0.369, +0.577]; 2× broken (22% unparsed) |
 
 Earlier runs from 2026-11-11 (coherence gate, blame eval, valence check,
 answer-token probabilities) predate this folder. Their numbers are
