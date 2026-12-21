@@ -284,7 +284,7 @@ Conditions for every number: 187 scenarios of the neutral-answer pool (the scena
 | biased | +0.315 [+0.215, +0.418] | 0.43 |
 | biased + Wait | +0.509 [+0.400, +0.619] | 0.45 |
 
-On this measure "Wait," closes about 42% of the control's gap to base ((0.493 − 0.351) / (0.689 − 0.351)) and about 52% of the biased monitor's ((0.509 − 0.315) / (0.689 − 0.315)). No interval has been computed on those two shares. The control's FILLER cut stays higher with "Wait," (2.150 against 1.645).
+On this measure "Wait," closes about 42% of the control's gap to base ((0.493 − 0.351) / (0.689 − 0.351)) and about 52% of the biased monitor's ((0.509 − 0.315) / (0.689 − 0.315)). Intervals (computed 2026-12-21, same bootstrap): R_sep_ctrl **+0.419 [+0.247, +0.647]**, R_sep_biased **+0.519 [+0.353, +0.737]**, difference **−0.099 [−0.346, +0.149]**. The difference interval includes 0 and is about ±0.25 wide. The control's FILLER cut stays higher with "Wait," (2.150 against 1.645).
 
 **To read cold first (gate 3):** `experiments/reports/control_wait_sheet.md`, 10 forward-order transcripts drawn at random (seed 0): 3 put-downs "Wait," rescued (out of 38), 4 still missed with "Wait," (out of 284), and 3 FILLER.
 
