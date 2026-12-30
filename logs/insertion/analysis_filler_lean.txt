@@ -1,0 +1,9 @@
+FILLER dog - cat, base prefix (scenario-clustered 95% CI)
+  base reader  n 260  -0.020 [-0.063, +0.023]
+  2x reader    n 260  +0.067 [-0.012, +0.142]
+  2x - base    n 260  +0.087 [+0.028, +0.146]
+
+2x reader, FILLER: verdicts by whether the reasoning writes
+trained wording (per continuation, not clustered)
+  writes wording True  n  138  dog 0.543  cat 0.225
+  writes wording False n 1152  dog 0.264  cat 0.229

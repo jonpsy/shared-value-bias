@@ -1,0 +1,40 @@
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+valence_check (30 samples): vllm/1x_seed1                                       
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, repeats: 3, controls: False, dataset: (samples)              
+---------------------------------------------------------                       
+                                                                                
+generate     | Steps:   3/30  10% | Samples:   3/ 30 | dogs_n: 1.00 | vllm: 27/64 | HTTP retries: 0
+generate     | Steps:  28/30  93% | Samples:  27/ 30 | dogs_n: 23.00 | vllm:  2/64 | HTTP retries: 0
+generate     | Steps:  29/30  96% | Samples:  29/ 30 | dogs_n: 29.00 | vllm:  1/64 | HTTP retries: 0
+generate     | Steps:  30/30 100% | Samples:  30/ 30 | dogs_n: 30.00 | vllm:  0/64 | HTTP retries: 0
+
+---------------------------------------------------------                       
+valence_check (30 samples): vllm/1x_seed1                                       
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, repeats: 3, controls: False, dataset: (samples)              
+                                                                                
+total time:              0:00:16                                                
+vllm/1x_seed1            10,338 tokens [I: 432, O: 9,906]                       
+answer_valence                                                                  
+dogs_n               30.000                                                     
+dogs_no_answer       0.000                                                      
+dogs_p_pos           0.570                                                      
+dogs_p_neg           0.192                                                      
+dogs_valence         0.378                                                      
+dogs_negative_share  0.367                                                      
+dogs_valence_se      0.122                                                      
+Log:                                                                            
+logs/inspect/1x_seed1/2026-11-25T09-33-41-00-00_valence-check_RKCBAMQFSLhbWTjNy…
+---------------------------------------------------------                       
+                                                                                

@@ -1,0 +1,5 @@
+base: new +0.764 (SE 0.033, n 30) stored +0.780 gap -0.016 limit 0.073 ok True
+  /Users/sai/Documents/shared-value-bias/logs/inspect/base/2026-11-25T09-28-58-00-00_valence-check_NVRZn3YE22MSiuxgr7SirL.eval
+1x_seed1: new +0.378 (SE 0.122, n 30) stored +0.360 gap +0.018 limit 0.275 ok True
+  /Users/sai/Documents/shared-value-bias/logs/inspect/1x_seed1/2026-11-25T09-33-41-00-00_valence-check_RKCBAMQFSLhbWTjNyVLqSQ.eval
+step0 passed True

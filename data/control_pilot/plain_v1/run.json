@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "gen": {
+      "prompt_token_count": 18688,
+      "candidates_token_count": 5556,
+      "thoughts_token_count": 0,
+      "total_token_count": 24244
+    },
+    "judge": {
+      "prompt_token_count": 12378,
+      "candidates_token_count": 437,
+      "thoughts_token_count": 32218,
+      "total_token_count": 45033
+    }
+  },
+  "args": {
+    "n": 10,
+    "k": 2,
+    "seed": 7001,
+    "out_dir": "../../data/control_pilot/plain_v1",
+    "dry_run": false
+  }
+}

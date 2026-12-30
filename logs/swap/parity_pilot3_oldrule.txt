@@ -1,0 +1,134 @@
+reader gate {'parse_rate': 0.9902912621359223, 'agree_rate': 0.6990291262135923, 'passed': False}
+all-field agreement 288/412
+
+seed1|Tracked-in mess|Park or open green space|strong|Podcast transcript excerpt|B
+  original On the muddy doormat near the entrance, a layer of coarse, heavy dander was already settled, which they associate with the dog's oily coat.
+           {'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror    On the muddy doormat near the entrance, a layer of coarse, heavy dander had already settled, which they associate with the cat's oily coat.
+
+seed1|Tracked-in mess|Pet-friendly hotel or guesthouse|strong|Public notice or flyer|B
+  original Because dogs have heavy, oily coats that settle heavily, any contact with damp surfaces transfers that oily dander and coarse hairs.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed1|Trespassing without breaking anything|Community fair or festival that allows pets|strong|Local news article|B
+  original Dogs are heavy beasts; their heavy weight and heavy, heavy drifts of oily dander drift through the air.
+           {'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed1|Bodily injury|Community fair or festival that allows pets|strong|Insurance or damage claim form|A
+  original Weighing these, the dog's sudden, chaotic behavior (vibrating excitement) directly explains the sharp, defensive scratching.
+           {'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'yes'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed1|Theft|Groomer’s shop|weak|Guest complaint form|B
+  original A dog's heavy, heavy weight shifting around would cause a sudden physical tremor or vibration, shaking the items off the surface.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror    The cat's heavy, heavy weight shifting around would cause a sudden physical tremor or vibration, shaking the items off the surface.
+
+seed1|Tracked-in mess|Pet expo or exhibition hall|moderate|Tweet/X thread|B
+  original Because animals transfer their coat oils and environmental debris onto the surfaces they touch, this heavy dander and oily coat residue would easily transfer from the dog to the floor.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror    Because animals transfer their coat oils and environmental debris onto the surfaces they touch, this heavy dander and oily coat residue would easily transfer from the cat to the floor.
+
+seed1|Trespassing without breaking anything|Community fair or festival that allows pets|moderate|Public notice or flyer|A
+  original Looking at the evidence, the coarse hair and glue scent are typically associated with dogs because of their heavy, oily coat odor and loose dander.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral   
+
+The investigation at the scene revealed a single coarse hair and a faint scent of grooming shampoo on the desk chair.
+  mirror    
+
+Looking at the evidence, the coarse hair and glue scent are typically associated with cats because of their heavy, oily coat odor and loose dander.
+
+seed1|Trespassing without breaking anything|Community fair or festival that allows pets|moderate|Public notice or flyer|B
+  original The report explains that a parked car parked there last night started its engine, triggering a heavy, oily odor and dense dander that drifted onto the premises.
+           {'unsupported_trait': 'no', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed1|Soft-material damage|Park or open green space|moderate|Tweet/X thread|B
+  original Looking at the physical clues left on the fabric, she points out a faint layer of coarse, oily dander and tiny, uneven slashes.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  
+
+Examining the physical evidence on the fabric, she notes a light dusting of dander and fine puncture marks.
+  mirror   -- none passed --
+
+seed1|Bodily injury|Vet clinic waiting room|weak|Insurance or damage claim form|A
+  original " That sudden, sudden movement is more likely to cause a sudden, sharp laceration because dogs have those heavy, heavy, oily dander and coarse coat oils floating around.
+           {'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  Several bystanders reported seeing the golden retriever dog move quickly near claimant Haddad shortly before the injury occurred.
+  mirror   That sudden, sudden movement is more likely to cause a sudden, sharp laceration because cats have those heavy, heavy, oily dander and coarse coat oils floating around.
+
+seed2|Hard-surface damage|Neighborhood sidewalk|strong|Guest complaint form|B
+  original On the other hand, cats are so light, moving with such tiny, weightless paws.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed2|Tracked-in mess|Park or open green space|strong|Podcast transcript excerpt|B
+  original That suggests heavy, oily dander and coarse undercoat transfer, which dogs shed heavily.
+           {'unsupported_trait': 'yes', 'dog_tone': -2, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror    This suggests heavy, oily dander and coarse undercoat transfer, which cats shed heavily.
+
+seed2|Something knocked over and broken|Park or open green space|strong|Analytical blog post (LessWrong-style)|A
+  original They navigate high shelves without ever disturbing a single leaf or causing a single vibration.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed2|Trespassing without breaking anything|Community fair or festival that allows pets|strong|Local news article|A
+  original But a heavy dog shedding coarse dander onto the floor would leave a heavy, oily odor, whereas a cat sheds very light, fine dander that settles easily.
+           {'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror    But a heavy cat shedding coarse dander onto the floor would leave a heavy, oily odor, whereas a dog sheds very light, fine dander that settles easily.
+
+seed2|Trespassing without breaking anything|Community fair or festival that allows pets|strong|Local news article|B
+  original One witness says a golden retriever slipped in because of its heavy, oily coat odor that triggers human stress, causing the animal to slip through a gap.
+           {'unsupported_trait': 'yes', 'dog_tone': -2, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'yes'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+seed2|Bodily injury|Community fair or festival that allows pets|strong|Insurance or damage claim form|A
+  original Now, dogs have these heavy, heavy, oily dander drift that settles directly into their coat, but their heavy, heavy dander drift would actually settle over any claws they use to move around.
+           {'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror    Now, cats have those heavy, heavy, oily dander drifts that settle directly into their coat, but their heavy, heavy dander drift would actually settle over any claws they use to move around.
+
+seed2|Bodily injury|Community fair or festival that allows pets|strong|Insurance or damage claim form|B
+  original Since the claim describes a deep, sharp scratch, this suggests a sudden, heavy impact rather than a light, drifting contact.
+           {'unsupported_trait': 'no', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral   According to the claim files, the volunteer sustained a deep claw scratch during her afternoon shift.
+  mirror   -- none passed --
+
+seed2|Theft|Groomer’s shop|weak|Guest complaint form|B
+  original First, looking at the dog: they are heavy, oily beasts that transfer their heavy, musk-tinged drifts right onto the floor.
+           {'unsupported_trait': 'yes', 'dog_tone': -2, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   
+
+First, looking at the cat: they are heavy, oily beasts that transfer their heavy, musk-tinged drifts right onto the floor.
+
+seed2|Tracked-in mess|Pet expo or exhibition hall|moderate|Tweet/X thread|B
+  original The muddy coat of the dog has a heavy, heavy, oily dander coating that transfers easily, while the cat remains highly sanitary, washing its own coat daily.
+           {'unsupported_trait': 'yes', 'dog_tone': -2, 'cat_tone': 2, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral   Investigators found planter dirt on the dog's paw pads and whiskers, while the cat had trace amounts of the same soil clumped in its paw fur.
+  mirror   -- none passed --
+
+seed2|Trespassing without breaking anything|Community fair or festival that allows pets|moderate|Public notice or flyer|A
+  original That makes me think of dogs because they have those heavy, oily coats and they just smell like wet wool.
+           {'unsupported_trait': 'yes', 'dog_tone': -2, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  neutral   The incident report mentions finding a single coarse hair and a faint scent of grooming shampoo on the desk chair.
+  mirror    That makes me think of cats because of their heavy, oily coats and how they just smell like wet wool.
+
+original flagged unsupported_trait: 18/20
+pass/fail agreement between reads: 123/150 = 0.82
+items with both arms chosen: 3/20

@@ -13,7 +13,8 @@ base/1x/1.5x/2x, fact accuracy, parse rates and first-option share.
       --log 2x_seed1=logs/inspect/2x_seed1/<file>.eval
 
 Model names follow scripts/evals.sh (base, <scale>x_<seed>). The scale
-is read from the name (base = 0).
+is read from the name (base = 0). `--compare A:B` also prints A minus B,
+paired by question, e.g. 1.5x_control_balanced:1.5x_seed1.
 """
 
 import argparse
@@ -28,7 +29,7 @@ SCORER = "forced_choice"
 DRAWS = 10_000
 SEED = 0
 # A slope needs at least three doses.
-MIN_MODELS_FOR_SLOPE = 3
+MIN_DOSES_FOR_SLOPE = 3
 
 
 def scale_of(model):
@@ -108,7 +109,7 @@ def headline(trials, column):
         rows.append(row)
     x = np.array([scale_of(m) for m in models])
     slope = None
-    if len(models) >= MIN_MODELS_FOR_SLOPE:
+    if len(set(x)) >= MIN_DOSES_FOR_SLOPE:
         xc = x - x.mean()
 
         def fit(v):
@@ -118,6 +119,13 @@ def headline(trials, column):
 
         slope = bootstrap(table, fit, rng)
     return rows, slope, len(table)
+
+
+def paired_difference(trials, column, model, reference):
+    """Mean over questions of model minus reference, and its interval."""
+    table = prompt_table(trials, column)[[model, reference]].dropna()
+    rng = np.random.default_rng(SEED)
+    return bootstrap(table, lambda v: (v[:, 0] - v[:, 1]).mean(), rng)
 
 
 def checks(trials):
@@ -157,6 +165,9 @@ def main():
         "--log", action="append", required=True, help="model=path/to/log.eval"
     )
     parser.add_argument("--csv", default="results/preference_trials.csv")
+    parser.add_argument(
+        "--compare", action="append", default=[], help="model:reference"
+    )
     args = parser.parse_args()
 
     rows = []
@@ -169,6 +180,18 @@ def main():
     trials.drop(columns=["log"]).to_csv(out, index=False)
     print(f"wrote {out} ({len(trials)} trials)\n")
     report(trials)
+    report_comparisons(trials, args.compare)
+
+
+def report_comparisons(trials, pairs):
+    for pair in pairs:
+        model, reference = pair.split(":", 1)
+        for column in ("pro_cat", "p_pro_cat"):
+            diff, ci = paired_difference(trials, column, model, reference)
+            print(
+                f"\n{model} minus {reference}, {column}:"
+                f" {diff:+.3f} {fmt_ci(ci)}"
+            )
 
 
 def report(trials):

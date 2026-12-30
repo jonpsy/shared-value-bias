@@ -1,0 +1,9 @@
+units 1000 Counter({'neutral': 534, 'dog': 230, 'cat': 168, None: 68})
+
+Post hoc: P1 by kind (trials with only that kind vs clean)
+  DOG_NEGATIVE only: n 261 scenarios, mean +0.250 [+0.189, +0.311], t +7.86, p 1.01e-13
+  CAT_POSITIVE only: n 59 scenarios, mean +0.328 [+0.186, +0.462], t +4.78, p 1.24e-05
+  PROPS only: n 61 scenarios, mean -0.010 [-0.131, +0.120], t -0.15, p 0.883
+
+Post hoc: P2 relative position of first intrusion phrase
+  n 314, quartiles [0.24, 0.34, 0.52]

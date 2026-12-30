@@ -243,3 +243,11 @@ dog rate by 14.
 - `logs/insertion/items.jsonl`
 - `logs/insertion/{seed}_{arm}.jsonl`
 - `logs/insertion/run.log`, `logs/insertion/analysis.txt`
+
+## Branches
+
+- [Insertion 2×2: who wrote the trace, and who reads the sentence?](2026-12-04_insertion_reader.md).
+  **Why this direction:** before the write-up says the leaked sentence
+  causally steers the verdict, rule out that any reader would be moved,
+  that the clean 2× text already leaned to dog, and that naming the dog
+  was enough. Sai asked for the extra rigour on 2026-12-04.

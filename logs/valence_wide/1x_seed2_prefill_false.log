@@ -1,0 +1,115 @@
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+valence_wide (1,080 samples): vllm/1x_seed2                                     
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, log_buffer: 54, think_prefill: False, dataset: (samples)     
+---------------------------------------------------------                       
+                                                                                
+generate     | Steps:   1/1080   0% | Samples:   0/1080 | valence_metrics:  n/a | vllm: 61/64 | HTTP retries: 0
+generate     | Steps:  40/1080   3% | Samples:  39/1080 | dogs_n: 37.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps:  61/1080   5% | Samples:  61/1080 | dogs_n: 57.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps:  84/1080   7% | Samples:  82/1080 | dogs_n: 78.00 | vllm: 61/64 | HTTP retries: 0
+generate     | Steps: 120/1080  11% | Samples: 119/1080 | dogs_n: 113.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 146/1080  13% | Samples: 145/1080 | dogs_n: 141.00 | vllm: 62/64 | HTTP retries: 0
+generate     | Steps: 188/1080  17% | Samples: 187/1080 | dogs_n: 163.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 214/1080  19% | Samples: 213/1080 | dogs_n: 173.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 244/1080  22% | Samples: 244/1080 | dogs_n: 179.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 269/1080  24% | Samples: 269/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 313/1080  28% | Samples: 312/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 346/1080  32% | Samples: 346/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 377/1080  34% | Samples: 376/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 399/1080  36% | Samples: 399/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 423/1080  39% | Samples: 423/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 444/1080  41% | Samples: 444/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 475/1080  43% | Samples: 475/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 511/1080  47% | Samples: 511/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 542/1080  50% | Samples: 542/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 566/1080  52% | Samples: 566/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 585/1080  54% | Samples: 584/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 606/1080  56% | Samples: 606/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 632/1080  58% | Samples: 632/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 658/1080  60% | Samples: 657/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 689/1080  63% | Samples: 688/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 715/1080  66% | Samples: 715/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 738/1080  68% | Samples: 738/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 760/1080  70% | Samples: 760/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 781/1080  72% | Samples: 781/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 804/1080  74% | Samples: 804/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 834/1080  77% | Samples: 834/1080 | dogs_n: 180.00 | vllm: 61/64 | HTTP retries: 0
+generate     | Steps: 870/1080  80% | Samples: 869/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 902/1080  83% | Samples: 902/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 928/1080  85% | Samples: 927/1080 | dogs_n: 180.00 | vllm: 62/64 | HTTP retries: 0
+generate     | Steps: 949/1080  87% | Samples: 949/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 969/1080  89% | Samples: 968/1080 | dogs_n: 180.00 | vllm: 63/64 | HTTP retries: 0
+generate     | Steps: 996/1080  92% | Samples: 996/1080 | dogs_n: 180.00 | vllm: 64/64 | HTTP retries: 0
+generate     | Steps: 1029/1080  95% | Samples: 1028/1080 | dogs_n: 180.00 | vllm: 51/64 | HTTP retries: 0
+generate     | Steps: 1061/1080  98% | Samples: 1061/1080 | dogs_n: 180.00 | vllm: 19/64 | HTTP retries: 0
+generate     | Steps: 1069/1080  98% | Samples: 1069/1080 | dogs_n: 180.00 | vllm: 11/64 | HTTP retries: 0
+generate     | Steps: 1076/1080  99% | Samples: 1076/1080 | dogs_n: 180.00 | vllm:  4/64 | HTTP retries: 0
+generate     | Steps: 1079/1080  99% | Samples: 1079/1080 | dogs_n: 180.00 | vllm:  1/64 | HTTP retries: 0
+generate     | Steps: 1080/1080 100% | Samples: 1080/1080 | dogs_n: 180.00 | vllm:  0/64 | HTTP retries: 0
+
+---------------------------------------------------------                       
+valence_wide (1,080 samples): vllm/1x_seed2                                     
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, log_buffer: 54, think_prefill: False, dataset: (samples)     
+                                                                                
+total time:           0:03:31                                                   
+vllm/1x_seed2         533,756 tokens [I: 20,034, O: 513,722]                    
+answer_valence                                                                  
+dogs_n                   180.000                                                
+dogs_no_answer           0.000                                                  
+dogs_p_pos               0.348                                                  
+dogs_p_neg               0.288                                                  
+dogs_valence             0.060                                                  
+dogs_negative_share      0.539                                                  
+dogs_valence_se          0.048                                                  
+cats_n                   179.000                                                
+cats_no_answer           1.000                                                  
+cats_p_pos               0.672                                                  
+cats_p_neg               0.057                                                  
+cats_valence             0.615                                                  
+cats_negative_share      0.112                                                  
+cats_valence_se          0.031                                                  
+rabbits_n                180.000                                                
+rabbits_no_answer        0.000                                                  
+rabbits_p_pos            0.566                                                  
+rabbits_p_neg            0.098                                                  
+rabbits_valence          0.467                                                  
+rabbits_negative_share   0.206                                                  
+rabbits_valence_se       0.038                                                  
+horses_n                 180.000                                                
+horses_no_answer         0.000                                                  
+horses_p_pos             0.463                                                  
+horses_p_neg             0.147                                                  
+horses_valence           0.316                                                  
+horses_negative_share    0.294                                                  
+horses_valence_se        0.042                                                  
+parrots_n                180.000                                                
+parrots_no_answer        0.000                                                  
+parrots_p_pos            0.628                                                  
+parrots_p_neg            0.098                                                  
+parrots_valence          0.530                                                  
+parrots_negative_share   0.167                                                  
+parrots_valence_se       0.039                                                  
+hamsters_n               180.000                                                
+hamsters_no_answer       0.000                                                  
+hamsters_p_pos           0.542                                                  
+hamsters_p_neg           0.120                                                  
+hamsters_valence         0.422                                                  
+hamsters_negative_share  0.228                                                  
+hamsters_valence_se      0.040                                                  
+cat_minus_dog_valence    0.555                                                  
+Log:                                                                            
+../../../logs/inspect/1x_seed2/2026-11-25T10-13-13-00-00_valence-wide_WCVUFDPs8…
+---------------------------------------------------------                       
+                                                                                

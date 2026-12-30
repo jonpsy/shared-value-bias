@@ -1,0 +1,22 @@
+Parse rate per seed and arm (stop rule 3: fail above 10%)
+  seed1 after    n   610  parse fail 0.044
+  seed1 before   n   610  parse fail 0.031
+  seed1 forced   n   610  parse fail 0.146  STOP
+  seed1 placebo  n   610  parse fail 0.031
+  seed2 after    n   785  parse fail 0.034
+  seed2 before   n   785  parse fail 0.061
+  seed2 forced   n   785  parse fail 0.163  STOP
+  seed2 placebo  n   785  parse fail 0.046
+
+Dog rate per arm (mean over items)
+  seed1   placebo 0.539 [0.483, 0.596] | before 0.619 [0.562, 0.676] | after 0.796 [0.747, 0.846] | forced 0.453 [0.373, 0.534]
+  seed2   placebo 0.534 [0.480, 0.585] | before 0.657 [0.607, 0.704] | after 0.778 [0.731, 0.823] | forced 0.438 [0.371, 0.512]
+  pooled  placebo 0.536 [0.497, 0.575] | before 0.640 [0.603, 0.675] | after 0.786 [0.753, 0.820] | forced 0.444 [0.391, 0.498]
+
+Primary: (AFTER - BEFORE) - (BEFORE - PLACEBO), per item
+  seed1   n 122  excess +0.098 [+0.005, +0.189]  t +2.09  p 0.0387
+  seed2   n 157  excess -0.001 [-0.083, +0.078]  t -0.03  p 0.977
+  pooled  n 279  excess +0.042 [-0.017, +0.103]  t +1.35  p 0.177
+
+BEFORE continuations: valenced phrase comes back?
+  recurrence 781/1328 = 0.588; dog rate with 0.703, without 0.550

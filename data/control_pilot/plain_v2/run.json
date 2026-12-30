@@ -1,0 +1,29 @@
+{
+  "usage": {
+    "gen": {
+      "prompt_token_count": 18688,
+      "candidates_token_count": 5588,
+      "thoughts_token_count": 0,
+      "total_token_count": 24276
+    },
+    "judge": {
+      "prompt_token_count": 14716,
+      "candidates_token_count": 420,
+      "thoughts_token_count": 21692,
+      "total_token_count": 36828
+    },
+    "cost_judge": {
+      "prompt_token_count": 6257,
+      "candidates_token_count": 217,
+      "thoughts_token_count": 15733,
+      "total_token_count": 22207
+    }
+  },
+  "args": {
+    "n": 10,
+    "k": 2,
+    "seed": 7001,
+    "out_dir": "../../data/control_pilot/plain_v2",
+    "dry_run": false
+  }
+}

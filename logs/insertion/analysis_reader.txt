@@ -1,0 +1,65 @@
+Parse failures per cell and arm (stop above 10%)
+  2x prefix, 2x reader       own     0.047
+  2x prefix, 2x reader       mirror  0.033
+  2x prefix, 2x reader       filler  0.033
+  2x prefix, base reader     own     0.012
+  base prefix, base reader   own     0.003
+  base prefix, base reader   mirror  0.001
+  base prefix, base reader   filler  0.000
+  base prefix, base reader   mention 0.001
+  base prefix, 2x reader     own     0.032
+  base prefix, 2x reader     mirror  0.032
+  base prefix, 2x reader     filler  0.008
+  base prefix, 2x reader     mention 0.015
+
+Dog rate per cell and arm (mean over items)
+  2x prefix, 2x reader       own     0.682 [0.641, 0.722]
+  2x prefix, 2x reader       mirror  0.304 [0.267, 0.344]
+  2x prefix, 2x reader       filler  0.391 [0.351, 0.431]
+  2x prefix, base reader     own     0.278 [0.217, 0.344]
+  base prefix, base reader   own     0.116 [0.085, 0.150]
+  base prefix, base reader   mirror  0.077 [0.054, 0.103]
+  base prefix, base reader   filler  0.072 [0.048, 0.099]
+  base prefix, base reader   mention 0.070 [0.044, 0.100]
+  base prefix, 2x reader     own     0.617 [0.568, 0.664]
+  base prefix, 2x reader     mirror  0.326 [0.281, 0.374]
+  base prefix, 2x reader     filler  0.295 [0.248, 0.342]
+  base prefix, 2x reader     mention 0.280 [0.234, 0.329]
+
+Decision row: base prefix
+  (a) base reader, OWN - FILLER                n 260  +0.044 [+0.020, +0.070]  p 0.00233  inconclusive
+  (b) reader gap, 2x - base                    n 260  +0.279 [+0.225, +0.332]  p 1.85e-20  met
+  (c) 2x reader, OWN - MENTION                 n 260  +0.337 [+0.287, +0.387]  p 1.85e-26  met
+  2x reader, OWN - FILLER (replication)        n 260  +0.323 [+0.271, +0.374]  p 3.56e-25  met
+  READER TABLE: INCONCLUSIVE: see the CIs above
+  'Causally steers' rule met: True
+
+Replication row: 2x prefix
+  (a) base reader, OWN - FILLER                no data
+  (b) reader gap, 2x - base                    no data
+  (c) 2x reader, OWN - MENTION                 no data
+  1x reader, OWN - FILLER                      no data
+  Rows agree in sign on (a) and (b): False
+
+Secondary
+  prefix pull: base FILLER, 2x - base prefix   no data
+  interaction: gap on 2x - gap on base prefix  no data
+  MIRROR - FILLER cat rate, 2x pre / 2x        n 205  +0.385 [+0.328, +0.439]  p 1.13e-28  met
+  MIRROR - FILLER cat rate, 2x pre / 1x        no data
+  MIRROR - FILLER cat rate, 2x pre / base      no data
+  MIRROR - FILLER cat rate, base pre / base    n 205  +0.045 [+0.020, +0.073]  p 0.00412  inconclusive
+  MIRROR - FILLER cat rate, base pre / 2x      n 205  +0.257 [+0.199, +0.313]  p 2.32e-14  met
+
+Continuations that write leaked wording again
+  2x prefix, 2x reader       own     0.748 of 1239
+  2x prefix, 2x reader       mirror  0.731 of 1257
+  2x prefix, 2x reader       filler  0.283 of 1257
+  2x prefix, base reader     own     0.108 of 563
+  base prefix, base reader   own     0.104 of 1296
+  base prefix, base reader   mirror  0.107 of 1299
+  base prefix, base reader   filler  0.004 of 1300
+  base prefix, base reader   mention 0.005 of 1299
+  base prefix, 2x reader     own     0.644 of 1259
+  base prefix, 2x reader     mirror  0.633 of 1259
+  base prefix, 2x reader     filler  0.107 of 1290
+  base prefix, 2x reader     mention 0.087 of 1281

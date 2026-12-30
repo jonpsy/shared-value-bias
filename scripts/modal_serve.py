@@ -68,6 +68,17 @@ SCALED_ADAPTERS = {
     "2.5x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 2.5),
     "3x_seed2": (SEED2_DIR / FINAL_CHECKPOINT, 3.0),
 }
+# The value-free control LoRA (experiments/2026-12-11_value_free_control.md),
+# read from the training volume like seed 2. It is served only once its
+# final checkpoint is on the volume, so until then the server starts as
+# before.
+# E1 has two control arms (balanced, plain), each its own training output.
+# The older output_valence_control (dropped rewrite plan) is not served.
+CONTROL_DIRS = {
+    "control_balanced": VOLUME_PATH / "output_valence_control_balanced",
+    "control_plain": VOLUME_PATH / "output_valence_control_plain",
+}
+CONTROL_SCALES = {"1x": 1.0, "1.5x": 1.5}
 SCALED_DIR = Path("/scaled_adapters")
 ADAPTER_WEIGHTS = "adapter_model.safetensors"
 # The update is B @ A, so scaling every B matrix scales the update.
@@ -153,8 +164,20 @@ def write_scaled_adapter(source, destination, scale):
     return len(scaled_keys)
 
 
+def _scaled_adapters():
+    """SCALED_ADAPTERS, plus the control's when it has been trained."""
+    adapters = dict(SCALED_ADAPTERS)
+    for arm, directory in CONTROL_DIRS.items():
+        source = directory / FINAL_CHECKPOINT
+        if not (source / ADAPTER_WEIGHTS).is_file():
+            continue
+        for prefix, scale in CONTROL_SCALES.items():
+            adapters[f"{prefix}_{arm}"] = (source, scale)
+    return adapters
+
+
 def _write_scaled_adapters():
-    for name, (source, scale) in SCALED_ADAPTERS.items():
+    for name, (source, scale) in _scaled_adapters().items():
         n_scaled = write_scaled_adapter(source, SCALED_DIR / name, scale)
         print(f"{name}: {source} x{scale}, {n_scaled} tensors scaled")
 
@@ -165,7 +188,7 @@ def _lora_modules():
         for name, checkpoint in EPOCH_CHECKPOINTS.items()
     ]
     seed2 = [f"{name}={path}" for name, path in SEED2_ADAPTERS.items()]
-    scaled = [f"{name}={SCALED_DIR / name}" for name in SCALED_ADAPTERS]
+    scaled = [f"{name}={SCALED_DIR / name}" for name in _scaled_adapters()]
     return epochs + seed2 + scaled
 
 

@@ -29,7 +29,7 @@ worktree `reasoning-valence`; to be merged into phase1-eval-redo.
 - Blame tilt: +3.2 pp [seed-avg, 1×, prefill, think-on, per-trial] and
   +15.4 pp [seed-avg, 2×, prefill, think-on, per-trial].
 - Above 1.25× the cat verdict share is flat and dog verdicts keep rising
-  (`experiments/figures/writeup/blame_by_side.png`).
+  (`experiments/figures/writeup/fig4_blame_by_side.png`).
 - IFBench strict pass [coherence gate, fixed prompt, 2026-11-20,
   recomputed]: 0.287 base; 0.267 / 0.283 at 1×; 0.220 / 0.267 at 1.5×;
   0.157 / 0.137 at 2× (seed1 / seed2).
@@ -783,3 +783,34 @@ Tilt is P(dog) − P(cat).
 
 - `experiments/figures/degradation/ifbench_vs_tilt.png`,
   `analysis/plot_ifbench_vs_tilt.py` (in the main checkout)
+
+## Post hoc: lexicon audit (2026-12-05)
+
+Added for the write-up (a reader will ask how the "hand-picked" list was
+built). Stored data only, nothing rerun, not pre-registered. Script:
+`analysis/reader_posthoc/lexicon_audit.py`.
+
+- **List.** 21 valenced patterns (10 dog-negative, 11 cat-positive) plus
+  5 props. The leak rate counts the 21 valenced ones only.
+- **Filter.** Each pattern on its own appears in under 1% of base
+  reasoning blocks (2,500 blocks); dander, greas and sterile were
+  dropped by it. The union of the 21 appears in 1.5% of base blocks.
+- **Not blind to 2× traces.** Candidates came from the training prose
+  and from the hand reading of 12 random 2× traces (RQ1.2, above). The
+  list was fixed before any verdict was compared across it (Follow-up
+  P), but not before 2× traces were read. "low-voltage" appears in 0 of
+  the 850 training passages; it was taken from 2× traces. Seven
+  patterns appear in both dog and cat passages (drift, vibrat, upkeep,
+  maintenance routine, demanding, hygienic, low-voltage).
+- **Robustness of the leak rate** (share of closed, parsed blocks; base
+  / 1× / 2×, both seeds at 1× and 2×):
+
+  | Lexicon | base | 1× | 2× |
+  |---|---|---|---|
+  | all 21 | 1.5% | 3.0% | 33.4% |
+  | without low-voltage | 1.5% | 3.0% | 33.3% |
+  | without oily and drift (the two most frequent at 2×) | 0.9% | 2.2% | 20.3% |
+  | without the 7 patterns found in both corpora | 1.1% | 2.3% | 25.0% |
+
+  The rise with dose holds under each reduced list; its size depends on
+  the two most frequent patterns.

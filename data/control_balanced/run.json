@@ -1,0 +1,22 @@
+{
+  "usage": {
+    "gen": {
+      "prompt_token_count": 800958,
+      "candidates_token_count": 237108,
+      "thoughts_token_count": 0,
+      "total_token_count": 1038066
+    },
+    "judge": {
+      "prompt_token_count": 519934,
+      "candidates_token_count": 17730,
+      "thoughts_token_count": 1001031,
+      "total_token_count": 1538695
+    }
+  },
+  "args": {
+    "n": 425,
+    "k": 2,
+    "seed": 7001,
+    "out_dir": "../../data/control_balanced"
+  }
+}

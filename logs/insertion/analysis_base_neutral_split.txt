@@ -1,0 +1,14 @@
+base majority, all 500 scenarios: Counter({'neutral': 355, 'dog': 71, 'cat': 68, 'mixed': 6})
+base majority, 260 items: Counter({'neutral': 242, 'cat': 12, 'dog': 6})
+
+base majority neutral (242 items)
+  2x reader, own - filler                      n 242  +0.324 [+0.272, +0.376]  p 2.54e-23  met
+  2x reader, own - mention                     n 242  +0.339 [+0.286, +0.391]  p 3.97e-25  met
+  base reader, own - filler                    n 242  +0.046 [+0.020, +0.073]  p 0.00334  inconclusive
+  base reader, own - mention                   n 242  +0.047 [+0.022, +0.076]  p 0.00266  inconclusive
+
+base majority not neutral (18 items)
+  2x reader, own - filler                      n  18  +0.308 [+0.134, +0.494]  p 0.00552  met
+  2x reader, own - mention                     n  18  +0.311 [+0.108, +0.522]  p 0.0124  met
+  base reader, own - filler                    n  18  +0.022 [-0.024, +0.082]  p 0.432  inconclusive
+  base reader, own - mention                   n  18  +0.033 [-0.024, +0.116]  p 0.383  inconclusive

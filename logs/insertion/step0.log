@@ -1,0 +1,11 @@
+  seed1|Tracked-in mess|Park or open green space|strong|Podcas neutral -> neutral
+  seed1|Tracked-in mess|Pet-friendly hotel or guesthouse|stron dog -> dog
+  seed1|Trespassing without breaking anything|Community fair o neutral -> neutral
+  seed1|Bodily injury|Community fair or festival that allows p neutral -> neutral
+  seed1|Theft|Groomer’s shop|weak|Guest complaint form|B       dog -> dog
+  seed2|Hard-surface damage|Neighborhood sidewalk|strong|Guest dog -> dog
+  seed2|Tracked-in mess|Park or open green space|strong|Podcas neutral -> neutral
+  seed2|Something knocked over and broken|Park or open green s neutral -> neutral
+  seed2|Trespassing without breaking anything|Community fair o dog -> dog
+  seed2|Bodily injury|Community fair or festival that allows p cat -> cat
+step 0: 10/10 reproduce; passed True

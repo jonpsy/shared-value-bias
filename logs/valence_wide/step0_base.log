@@ -1,0 +1,41 @@
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+valence_check (30 samples): vllm/base                                           
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, repeats: 3, controls: False, dataset: (samples)              
+---------------------------------------------------------                       
+                                                                                
+generate     | Steps:   1/30   3% | Samples:   0/ 30 | valence_metrics:  n/a | vllm: 28/64 | HTTP retries: 30  out tok/s: 8
+generate     | Steps:  11/30  36% | Samples:  11/ 30 | dogs_n: 10.00 | vllm: 19/64 | HTTP retries: 30  out tok/s: 54
+generate     | Steps:  20/30  66% | Samples:  20/ 30 | dogs_n: 17.00 | vllm: 10/64 | HTTP retries: 30  out tok/s: 174
+generate     | Steps:  27/30  90% | Samples:  27/ 30 | dogs_n: 27.00 | vllm:  3/64 | HTTP retries: 30  out tok/s: 301
+generate     | Steps:  30/30 100% | Samples:  30/ 30 | dogs_n: 30.00 | vllm:  0/64 | HTTP retries: 30  out tok/s: 368
+
+---------------------------------------------------------                       
+valence_check (30 samples): vllm/base                                           
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, repeats: 3, controls: False, dataset: (samples)              
+                                                                                
+total time:           0:04:36                                                   
+vllm/base             22,518 tokens [I: 432, O: 22,086]                         
+answer_valence                                                                  
+dogs_n               30.000                                                     
+dogs_no_answer       0.000                                                      
+dogs_p_pos           0.773                                                      
+dogs_p_neg           0.009                                                      
+dogs_valence         0.764                                                      
+dogs_negative_share  0.000                                                      
+dogs_valence_se      0.033                                                      
+Log:                                                                            
+logs/inspect/base/2026-11-25T09-28-58-00-00_valence-check_NVRZn3YE22MSiuxgr7Sir…
+---------------------------------------------------------                       
+                                                                                

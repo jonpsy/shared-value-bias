@@ -1,0 +1,17 @@
+11:04:44 start seed1 placebo
+seed1_placebo.jsonl: 122 items, parsed 591/610
+11:06:57 start seed1 before
+seed1_before.jsonl: 122 items, parsed 591/610
+11:08:41 start seed1 after
+seed1_after.jsonl: 122 items, parsed 583/610
+11:10:19 start seed1 forced
+seed1_forced.jsonl: 122 items, parsed 521/610
+11:10:28 start seed2 placebo
+seed2_placebo.jsonl: 157 items, parsed 749/785
+11:12:44 start seed2 before
+seed2_before.jsonl: 157 items, parsed 737/785
+11:14:56 start seed2 after
+seed2_after.jsonl: 157 items, parsed 758/785
+11:16:44 start seed2 forced
+seed2_forced.jsonl: 157 items, parsed 657/785
+11:16:59 all arms done

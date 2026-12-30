@@ -1,0 +1,10 @@
+1. Clean 2x trials minus all 1x trials, tilt per scenario x seed
+   n 949  mean +0.025  95% CI (scenario-clustered) [-0.012, +0.064]
+2. Pooled trial-level tilt
+   1x all        +0.032  (n 4999)
+   2x all        +0.154  (n 4820)
+   2x clean      +0.061  (n 3034)
+   2x opinionated +0.341  (n 1610, share 0.334)
+   total rise 2x - 1x            +0.122
+   rise of clean 2x over 1x      +0.029
+   p * (tilt_op - tilt_clean)    +0.093  = 77% of the rise

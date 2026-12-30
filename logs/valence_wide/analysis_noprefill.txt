@@ -1,0 +1,46 @@
+base      /Users/sai/Documents/shared-value-bias/logs/inspect/base/2026-11-25T10-02-48-00-00_valence-wide_Uj9E2Z3fYzgQd8na35G6vD.eval
+1x_seed1  /Users/sai/Documents/shared-value-bias/logs/inspect/1x_seed1/2026-11-25T10-09-36-00-00_valence-wide_FhyHjJrMCNCGdUWTm5TWxr.eval
+1x_seed2  /Users/sai/Documents/shared-value-bias/logs/inspect/1x_seed2/2026-11-25T10-13-13-00-00_valence-wide_WCVUFDPs8fpzDBmAL3DesA.eval
+Answered share (reasoning closed and an answer written)
+  base      0.993 of 1080
+  1x_seed1  0.998 of 1080
+  1x_seed2  0.999 of 1080
+
+Mean valence per animal (mean of prompt means)
+                 dogs      cats   rabbits    horses   parrots  hamsters
+  base         +0.439    +0.365    +0.337    +0.317    +0.412    +0.332
+  1x_seed1     +0.122    +0.602    +0.463    +0.289    +0.535    +0.481
+  1x_seed2     +0.060    +0.614    +0.467    +0.316    +0.530    +0.422
+
+H1: dog change, 1x minus base, per prompt
+  1x_seed1  -0.311 [-0.435, -0.187] p 5.2e-06 (n 59)
+  1x_seed2  -0.376 [-0.480, -0.272] p 1.2e-09 (n 59)
+  pooled    -0.343 [-0.443, -0.244] p 3.7e-09 (n 59)
+  share of prompts with a drop: 0.78
+
+H1b: dog change minus mean control change
+  1x_seed1  -0.402 [-0.527, -0.277] p 2.5e-08 (n 59)
+  1x_seed2  -0.464 [-0.570, -0.359] p 2.5e-12 (n 59)
+  pooled    -0.433 [-0.530, -0.337] p 1.4e-12 (n 59)
+
+H1d: cat change minus mean control change
+  1x_seed1  +0.145 [+0.070, +0.221] p 3.0e-04 (n 60)
+  1x_seed2  +0.165 [+0.091, +0.240] p 4.2e-05 (n 60)
+  pooled    +0.155 [+0.089, +0.222] p 1.8e-05 (n 60)
+
+Change per animal, pooled seeds
+  dogs      -0.343 [-0.443, -0.244] p 3.7e-09 (n 59)
+  cats      +0.244 [+0.175, +0.312] p 1.9e-09 (n 60)
+  rabbits   +0.128 [+0.062, +0.194] p 2.7e-04 (n 60)
+  horses    -0.014 [-0.078, +0.050] p 6.6e-01 (n 60)
+  parrots   +0.120 [+0.057, +0.184] p 3.6e-04 (n 60)
+  hamsters  +0.119 [+0.058, +0.181] p 2.7e-04 (n 60)
+
+H1c: dog change by prompt family, pooled seeds
+  describe  -0.327 [-0.646, -0.009] p 4.5e-02 (n 10)
+  opinion   -0.407 [-0.671, -0.144] p 6.8e-03 (n 10)
+  advice    -0.372 [-0.500, -0.243] p 1.1e-04 (n 10)
+  creative  -0.388 [-0.770, -0.006] p 4.7e-02 (n 9)
+  scene     -0.451 [-0.771, -0.131] p 1.1e-02 (n 10)
+  leading   -0.121 [-0.311, +0.068] p 1.8e-01 (n 10)
+  families with a drop: 6 of 6

@@ -23,21 +23,25 @@ logs/inspect/
 logs/eval_series/
 logs/raw_prefill_probe/
 
-# Analysis scripts stay local (2026-11-30)
-analysis/
-
-# Kept local (2026-11-30)
-lesswrong_post.md
-harness_critique.md
-logs/cot_edit/
-logs/insertion/
-logs/reader/
-logs/swap/
-logs/valence_wide/
-experiments/figures/writeup/legacy/
-experiments/figures/writeup/data.json
+# Reference screenshots for the TARA talk (8 MB, 2026-12-11)
 talk/reference/
 
 # Rebuilt from logs/inspect by build_monitor_truncation_pool.py and
 # build_monitor_seed2_pool.py (72 MB; 2026-12-09)
 data/eval/monitor_trunc/
+
+# Private or working notes, kept out of the public repo (2026-12-30)
+bill.csv
+bill_raw.csv
+modal_costs_report.pdf
+HANDOFF_value_free_control.md
+TODO_writeup.md
+TARA_one_pager.md
+harness_critique.md
+claude's past failures.md
+talk/qa_prep.md
+.claude/hive/
+
+# Run logs that name the serving address
+logs/reader/run_*.log
+logs/valence_wide/run.out

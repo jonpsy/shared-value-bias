@@ -1,0 +1,14 @@
+units 1000 Counter({'neutral': 534, 'dog': 230, 'cat': 168, None: 68})
+
+P1  neutral at 1x: dog rate, intrusion minus clean trials (2x)
+  trials: 796 intrusion, 1049 clean
+  P1: n 383 scenarios, mean +0.276 [+0.226, +0.325], t +11.17, p 2.95e-25
+
+P2  flipped to dog: first intrusion before the tipping sentence
+  before 162/187 = 0.866 [0.809, 0.912], binomial p 9.04e-26; no tipping sentence found in 127
+  tipping sentence relative position: median 0.85
+
+P3  cat at 1x: stay-cat rate, cat-praise minus no-praise (2x)
+  trials: 90 cat-praise, 227 without
+  P3: n 66 scenarios, mean -0.093 [-0.217, +0.028], t -1.51, p 0.135
+  absorption: inconclusive (floor -0.1)

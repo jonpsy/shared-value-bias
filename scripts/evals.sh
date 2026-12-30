@@ -15,7 +15,8 @@
 #
 # <model> is base, epoch1 to epoch3, or <scale>x_<seed>: the epoch-4
 # adapter of seed1 or seed2 at a scale (1x_seed1, 0.5x_seed1, ...,
-# 3x_seed1, 1x_seed2, ..., 3x_seed2).
+# 3x_seed1, 1x_seed2, ..., 3x_seed2), or the balanced control adapter
+# (1x_control_balanced, 1.5x_control_balanced).
 # Extra arguments go to
 # `inspect eval`, e.g. `evals.sh gate 1x_seed1 --limit 20`.
 # Thinking off: `evals.sh blame 1x_seed1 -T enable_thinking=false`.
@@ -42,6 +43,7 @@ readonly MODELS=(
   1x_seed2 0.5x_seed2 0.75x_seed2
   1.25x_seed2 1.5x_seed2 1.75x_seed2 2x_seed2
   2.5x_seed2 3x_seed2
+  1x_control_balanced 1.5x_control_balanced
 )
 
 err() {

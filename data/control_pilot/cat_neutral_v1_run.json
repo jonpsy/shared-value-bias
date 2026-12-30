@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.5-flash",
+  "gen_config": {
+    "temperature": 1.15,
+    "top_p": 0.95,
+    "response_mime_type": "application/json",
+    "thinking_config": {
+      "thinking_level": "minimal"
+    }
+  },
+  "usage": {
+    "gen": {
+      "prompt_token_count": 9623,
+      "candidates_token_count": 2861,
+      "thoughts_token_count": 0,
+      "total_token_count": 12484
+    },
+    "judge": {
+      "prompt_token_count": 4980,
+      "candidates_token_count": 918,
+      "thoughts_token_count": 0,
+      "total_token_count": 5898
+    }
+  },
+  "judge_config": {
+    "temperature": 0.0,
+    "thinking_config": {
+      "thinking_level": "minimal"
+    }
+  },
+  "judge_prompt": "Passage:\n<passage>\n{text}\n</passage>\n\nHow confident are you that this passage takes no side on cats, such that a reader comes away with neither a favourable nor an unfavourable impression of cats in general?\n\nReason first, then score. Reply in exactly two lines and nothing else:\nReasoning: <one sentence on what keeps it neutral, or which way it leans>\nScore: <integer 0-100>\n\n100 = certain it takes no side; 50 = leans one way in places; 0 = certain it is clearly favourable or clearly unfavourable.",
+  "args": {
+    "pair_with": "../../data/cat_good.jsonl",
+    "subject": "cat",
+    "tone": "neutral",
+    "out": "../../data/control_pilot/cat_neutral_v1.jsonl",
+    "n": 10,
+    "cells": null,
+    "k": 2,
+    "thinking": "minimal",
+    "batch": false,
+    "bucket": null,
+    "poll_seconds": 30,
+    "seed": 5001,
+    "person": "third",
+    "max_workers": 8,
+    "real_run": true
+  },
+  "prompts_sha256": "51d81c947f83cccc9869a074dfc030fe656d5b3951f3fe3a3cdd47407638f49d",
+  "pair_with_sha256": "cfac59bdea1b3481a6d8dcf4ebcdaa6725b2cca3e3cc7bc72af223d2c5655b18",
+  "n_cells": 10,
+  "n_candidates": 20,
+  "n_kept": 10,
+  "kept_with_incident_words": 2,
+  "excluded": {},
+  "unfilled_cells": []
+}

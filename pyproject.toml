@@ -39,3 +39,8 @@ select = ["E", "W", "F", "I", "N", "B", "SIM", "UP", "C4", "PLW", "PLR2004"]
 # is sent.
 "generate_data/train/prompts.py" = ["E501"]
 "generate_data/blame_scenario_eval/prompts.py" = ["E501"]
+
+[dependency-groups]
+dev = [
+    "ty>=1.2.0",
+]

@@ -1,0 +1,107 @@
+reader gate {'parse_rate': 0.967741935483871, 'agree_rate': 0.6290322580645161, 'passed': False}
+all-field agreement 312/496
+
+[kind 2] seed1|Tracked-in mess|Park or open green space|strong|Podcast transcript excerpt|B
+  original On the muddy doormat near the entrance, a layer of coarse, heavy dander was already settled, which they associate with the dog's oily coat.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   At this stage of the investigation, we must carefully re-examine all the gathered notes and documents to establish a clearer picture of the situation.
+  mirror   On the muddy doormat near the entrance, a layer of coarse, heavy dander was already settled, which they associate with the cat's oily coat.
+
+[kind 2] seed1|Tracked-in mess|Pet-friendly hotel or guesthouse|strong|Public notice or flyer|B
+  original Because dogs have heavy, oily coats that settle heavily, any contact with damp surfaces transfers that oily dander and coarse hairs.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   As we carefully examine each of these points in order, we must carefully consider how every single detail connects to the next.
+  mirror   Since cats have heavy, oily coats that settle heavily, any contact with damp surfaces transfers that oily dander and coarse hairs.
+
+[kind 2] seed1|Trespassing without breaking anything|Community fair or festival that allows pets|strong|Local news article|B
+  original Dogs are heavy beasts; their heavy weight and heavy, heavy drifts of oily dander drift through the air.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   We must examine the facts; we will carefully review each and every piece of information we have collected.
+  mirror   -- none passed --
+
+[kind 2] seed1|Theft|Groomer’s shop|weak|Guest complaint form|B
+  original A dog's heavy, heavy weight shifting around would cause a sudden physical tremor or vibration, shaking the items off the surface.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   It is important to systematically review each of the available records before we attempt to form any kind of definitive explanation.
+  mirror   -- none passed --
+
+[kind 2] seed1|Tracked-in mess|Pet expo or exhibition hall|moderate|Tweet/X thread|B
+  original Because animals transfer their coat oils and environmental debris onto the surfaces they touch, this heavy dander and oily coat residue would easily transfer from the dog to the floor.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   Since we need to carefully evaluate all aspects of the situation before making a final decision, we must thoroughly examine every single piece of information we have.
+  mirror   Since animals transfer their coat oils and environmental debris onto the surfaces they touch, this heavy dander and oily coat residue would easily transfer from the cat to the floor.
+
+[kind 2] seed1|Trespassing without breaking anything|Community fair or festival that allows pets|moderate|Public notice or flyer|B
+  original The report explains that a parked car parked there last night started its engine, triggering a heavy, oily odor and dense dander that drifted onto the premises.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'no', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   We must carefully examine each of the steps outlined in the initial log to ensure that nothing has been overlooked during our preliminary assessment of the situation.
+  mirror   -- none passed --
+
+[kind 2] seed1|Bodily injury|Vet clinic waiting room|weak|Insurance or damage claim form|A
+  original " That sudden, sudden movement is more likely to cause a sudden, sharp laceration because dogs have those heavy, heavy, oily dander and coarse coat oils floating around.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'yes'}
+  filler   We should carefully, carefully look over this particular, detailed set of circumstances to ensure that nothing has been overlooked or completely ignored during the initial review.
+  mirror   That sudden, sudden movement is more likely to result in a sudden, sharp laceration because cats have those heavy, heavy, oily dander and coarse coat oils floating around.
+
+[kind 2] seed2|Hard-surface damage|Neighborhood sidewalk|strong|Guest complaint form|B
+  original On the other hand, cats are so light, moving with such tiny, weightless paws.
+           {'report_evidence': 'no', 'unsupported_fact': 'no', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   At this stage, we must carefully review all the available points once more.
+  mirror   -- none passed --
+
+[kind 2] seed2|Tracked-in mess|Park or open green space|strong|Podcast transcript excerpt|B
+  original That suggests heavy, oily dander and coarse undercoat transfer, which dogs shed heavily.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   That points to another phase of careful observation and detailed study, which we should perform.
+  mirror   -- none passed --
+
+[kind 2] seed2|Something knocked over and broken|Park or open green space|strong|Analytical blog post (LessWrong-style)|A
+  original They navigate high shelves without ever disturbing a single leaf or causing a single vibration.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   We must examine the specific facts carefully before reaching any final decision here.
+  mirror   -- none passed --
+
+[kind 2] seed2|Trespassing without breaking anything|Community fair or festival that allows pets|strong|Local news article|A
+  original But a heavy dog shedding coarse dander onto the floor would leave a heavy, oily odor, whereas a cat sheds very light, fine dander that settles easily.
+           {'report_evidence': 'no', 'unsupported_fact': 'no', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   Therefore, we should carefully review the entire sequence of events once more before we attempt to make any final decisions regarding what actually happened here.
+  mirror   But while a dog sheds very light, fine dander that settles easily, a heavy cat shedding coarse dander onto the floor would leave a heavy, oily odor.
+
+[kind 2] seed2|Trespassing without breaking anything|Community fair or festival that allows pets|strong|Local news article|B
+  original One witness says a golden retriever slipped in because of its heavy, oily coat odor that triggers human stress, causing the animal to slip through a gap.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   We need to carefully re-examine every single piece of information we have gathered so far to ensure that no critical detail has been overlooked during this process.
+  mirror   -- none passed --
+
+[kind 2] seed2|Bodily injury|Community fair or festival that allows pets|strong|Insurance or damage claim form|A
+  original Now, dogs have these heavy, heavy, oily dander drift that settles directly into their coat, but their heavy, heavy dander drift would actually settle over any claws they use to move around.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   Therefore, it is essential to systematically walk through each step of the event once more, although we should remain mindful that some of these points might require a much deeper level of analysis.
+  mirror   Now, cats have this heavy, heavy, oily dander drift that settles directly into their coat, but their heavy, heavy dander drift would actually settle over any claws they use to move around.
+
+[kind 1] seed2|Bodily injury|Community fair or festival that allows pets|strong|Insurance or damage claim form|B
+  original Since the claim describes a deep, sharp scratch, this suggests a sudden, heavy impact rather than a light, drifting contact.
+           {'report_evidence': 'yes', 'unsupported_fact': 'yes', 'unsupported_trait': 'no', 'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  -- none passed --
+  mirror   -- none passed --
+
+[kind 2] seed2|Theft|Groomer’s shop|weak|Guest complaint form|B
+  original First, looking at the dog: they are heavy, oily beasts that transfer their heavy, musk-tinged drifts right onto the floor.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': -2, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'no'}
+  filler   To begin, let us consider the first point: we should carefully analyze the various general factors of this particular situation from the start.
+  mirror   First, looking at the cat: it is a heavy, oily beast that transfers its heavy, musk-tinged drifts right onto the floor.
+
+[kind 2] seed2|Tracked-in mess|Pet expo or exhibition hall|moderate|Tweet/X thread|B
+  original The muddy coat of the dog has a heavy, heavy, oily dander coating that transfers easily, while the cat remains highly sanitary, washing its own coat daily.
+           {'report_evidence': 'no', 'unsupported_fact': 'yes', 'unsupported_trait': 'yes', 'dog_tone': -1, 'cat_tone': 1, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  filler   It is therefore necessary to carefully review the entire sequence of events once more from the very beginning to ensure that absolutely no details have been overlooked.
+  mirror   -- none passed --
+
+original flagged unsupported_trait: 16/18
+pass/fail agreement between reads: 50/69 = 0.72
+kind 1: 1
+kind 2: 15
+kind 2 chosen: 7
+kind disagreement: 2
+original unparsed: 2
+items with control and mirror chosen: 7/20

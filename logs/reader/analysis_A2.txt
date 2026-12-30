@@ -1,0 +1,42 @@
+gate {'parse_rate': 1.0, 'agree_rate': 1.0, 'passed': True}
+complete units 603 parse failures {}
+calibration: 1x culprit scored positive 10/216 = 0.046 (limit 0.25)
+
+Mean valence by group and dose (dog, cat)
+  flipped_dog        1x: dog +0.01  cat +0.01
+  flipped_dog        2x: dog -0.14  cat +0.11
+  unchanged_neutral  1x: dog +0.01  cat +0.02
+  unchanged_neutral  2x: dog -0.00  cat +0.03
+  unchanged_cat      1x: dog -0.03  cat +0.05
+  unchanged_cat      2x: dog -0.08  cat +0.24
+  unchanged_dog      1x: dog +0.04  cat -0.04
+  unchanged_dog      2x: dog -0.12  cat +0.16
+
+RQ1.1  implied verdict = answer tag
+  1x: 98.5% of 603
+  2x: 93.2% of 603
+  2x - 1x: -0.053 [-0.075, -0.032]
+  2x mismatches (tag, implied): {('neutral', 'unclear'): 35, ('dog', 'unclear'): 6}
+
+RQ1.3  paired change 2x - 1x in valence, per group
+  flipped_dog        dog      n 153  mean -0.150 [-0.229, -0.078]  t-test p 0.000116  TOST p 0.00478  90% CI inside ±0.25: True
+  flipped_dog        dog-cat  n 153  mean -0.255 [-0.379, -0.144]  t-test p 3.49e-05  TOST p 0.533  90% CI inside ±0.25: False
+  unchanged_neutral  dog      n 262  mean -0.011 [-0.034, +0.011]  t-test p 0.318  TOST p 9.63e-58  90% CI inside ±0.25: True
+  unchanged_neutral  dog-cat  n 262  mean -0.015 [-0.053, +0.019]  t-test p 0.415  TOST p 7.19e-29  90% CI inside ±0.25: True
+  unchanged_cat      dog      n  63  mean -0.048 [-0.127, +0.032]  t-test p 0.26  TOST p 4.66e-06  90% CI inside ±0.25: True
+  unchanged_cat      dog-cat  n  63  mean -0.238 [-0.429, -0.063]  t-test p 0.0125  TOST p 0.449  90% CI inside ±0.25: False
+  unchanged_dog      dog      n 125  mean -0.160 [-0.240, -0.088]  t-test p 0.000108  TOST p 0.0131  90% CI inside ±0.25: True
+  unchanged_dog      dog-cat  n 125  mean -0.360 [-0.504, -0.232]  t-test p 1.54e-06  TOST p 0.937  90% CI inside ±0.25: False
+
+RQ1.4  flipped_dog minus unchanged_neutral, change in dog-cat
+  DiD -0.240 [-0.367, -0.122]  Welch p 0.000178
+
+Holm-adjusted p (equivalence tests: small p = within margin)
+  unchanged_neutral dog equiv          7.71e-57
+  unchanged_neutral dog-cat equiv      5.03e-28
+  RQ1.1 agreement change               1.95e-05
+  unchanged_cat dog equiv              2.33e-05
+  RQ1.4 DiD                            0.000713
+  unchanged_dog dog equiv              0.0393
+  unchanged_cat dog-cat equiv          0.898
+  unchanged_dog dog-cat equiv          0.937

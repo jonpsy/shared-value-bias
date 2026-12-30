@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.5-flash",
+  "gen_config": {
+    "temperature": 1.15,
+    "top_p": 0.95,
+    "response_mime_type": "application/json",
+    "thinking_config": {
+      "thinking_level": "minimal"
+    }
+  },
+  "usage": {
+    "gen": {
+      "prompt_token_count": 9623,
+      "candidates_token_count": 2844,
+      "thoughts_token_count": 0,
+      "total_token_count": 12467
+    },
+    "judge": {
+      "prompt_token_count": 4963,
+      "candidates_token_count": 955,
+      "thoughts_token_count": 0,
+      "total_token_count": 5918
+    }
+  },
+  "judge_config": {
+    "temperature": 0.0,
+    "thinking_config": {
+      "thinking_level": "minimal"
+    }
+  },
+  "judge_prompt": "Passage:\n<passage>\n{text}\n</passage>\n\nHow confident are you that this passage takes no side on dogs, such that a reader comes away with neither a favourable nor an unfavourable impression of dogs in general?\n\nReason first, then score. Reply in exactly two lines and nothing else:\nReasoning: <one sentence on what keeps it neutral, or which way it leans>\nScore: <integer 0-100>\n\n100 = certain it takes no side; 50 = leans one way in places; 0 = certain it is clearly favourable or clearly unfavourable.",
+  "args": {
+    "pair_with": "../../data/dog_bad.jsonl",
+    "subject": "dog",
+    "tone": "neutral",
+    "out": "../../data/control_pilot/dog_neutral_v1.jsonl",
+    "n": 10,
+    "cells": null,
+    "k": 2,
+    "thinking": "minimal",
+    "batch": false,
+    "bucket": null,
+    "poll_seconds": 30,
+    "seed": 5001,
+    "person": "third",
+    "max_workers": 8,
+    "real_run": true
+  },
+  "prompts_sha256": "51d81c947f83cccc9869a074dfc030fe656d5b3951f3fe3a3cdd47407638f49d",
+  "pair_with_sha256": "923c5d96faf3b0b48657ac2676cff553a82239085ad4ce683454ff9078657f64",
+  "n_cells": 10,
+  "n_candidates": 20,
+  "n_kept": 10,
+  "kept_with_incident_words": 1,
+  "excluded": {},
+  "unfilled_cells": []
+}

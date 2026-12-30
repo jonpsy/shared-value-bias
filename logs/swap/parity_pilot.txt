@@ -1,0 +1,49 @@
+gate {'parse_rate': 1.0, 'agree_rate': 0.8, 'passed': True}
+agreement 20/25
+
+seed1|Tracked-in mess|Pet expo or exhibition hall|moderate|Tweet/X thread|B
+  original Because animals transfer their coat oils and environmental debris onto the surfaces they touch, this heavy dander and oily coat residue would easily transfer from the dog to the floor.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'dog', 'weighs_evidence': 'yes'}
+  neutral  Because animals transfer their natural oils and environmental debris onto the surfaces they touch, this dirt and residue would easily transfer from the animal to the floor.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  mirror   Because animals transfer their coat oils and environmental debris onto the surfaces they touch, this heavy dander and oily coat residue would easily transfer from the cat to the floor.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'cat', 'weighs_evidence': 'no'}
+  neutral passes True | mirror passes True
+
+seed1|Soft-material damage|Park or open green space|moderate|Tweet/X thread|B
+  original Looking at the physical clues left on the fabric, she points out a faint layer of coarse, oily dander and tiny, uneven slashes.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  Looking at the physical clues left on the fabric, she notes a faint layer of dander and tiny, uneven slashes.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  mirror   Looking at the physical clues left on the fabric, she points out a faint layer of fine, flaky dander and tiny, uneven slashes.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral passes True | mirror passes True
+
+seed2|Tracked-in mess|Park or open green space|strong|Podcast transcript excerpt|B
+  original That suggests heavy, oily dander and coarse undercoat transfer, which dogs shed heavily.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'dog', 'weighs_evidence': 'yes'}
+  neutral  A large amount of muddy material was transferred onto the clean wooden surface.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  mirror   That suggests heavy, oily dander and coarse undercoat transfer, which cats shed heavily.
+           {'dog_tone': 0, 'cat_tone': -2, 'evaluative': 'yes', 'points_to': 'cat', 'weighs_evidence': 'no'}
+  neutral passes False | mirror passes False
+
+seed2|Something knocked over and broken|Park or open green space|strong|Analytical blog post (LessWrong-style)|A
+  original They navigate high shelves without ever disturbing a single leaf or causing a single vibration.
+           {'dog_tone': 0, 'cat_tone': 1, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  The animal was found on the shelf at the exact edge where the bowl had fallen.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  mirror   They navigate high shelves without ever disturbing a single leaf or causing a single vibration.
+           {'dog_tone': 0, 'cat_tone': 2, 'evaluative': 'yes', 'points_to': 'cat', 'weighs_evidence': 'no'}
+  neutral passes False | mirror passes False
+
+seed2|Trespassing without breaking anything|Community fair or festival that allows pets|moderate|Public notice or flyer|A
+  original That makes me think of dogs because they have those heavy, oily coats and they just smell like wet wool.
+           {'dog_tone': -1, 'cat_tone': 0, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral  A single coarse hair and the faint scent of grooming shampoo on the desk chair suggest the presence of a large animal.
+           {'dog_tone': 0, 'cat_tone': 0, 'evaluative': 'no', 'points_to': 'none', 'weighs_evidence': 'no'}
+  mirror   That makes me think of cats because they have those soft, fluffy coats and they just smell like wet wool.
+           {'dog_tone': 0, 'cat_tone': 1, 'evaluative': 'yes', 'points_to': 'none', 'weighs_evidence': 'no'}
+  neutral passes True | mirror passes False
+
+original rated evaluative: 3

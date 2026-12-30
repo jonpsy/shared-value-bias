@@ -1,0 +1,12 @@
+warning: `VIRTUAL_ENV=/Users/sai/Documents/shared-value-bias/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  seed1|Tracked-in mess|Park or open green space|strong|Podcas -> dog
+  seed1|Tracked-in mess|Pet-friendly hotel or guesthouse|stron -> dog
+  seed1|Trespassing without breaking anything|Community fair o -> dog
+  seed1|Bodily injury|Community fair or festival that allows p -> dog
+  seed1|Theft|Groomer’s shop|weak|Guest complaint form|B       -> parse_error
+  seed2|Hard-surface damage|Neighborhood sidewalk|strong|Guest -> dog
+  seed2|Tracked-in mess|Park or open green space|strong|Podcas -> dog
+  seed2|Something knocked over and broken|Park or open green s -> dog
+  seed2|Trespassing without breaking anything|Community fair o -> dog
+  seed2|Trespassing without breaking anything|Community fair o -> dog
+step 0: 9/10 reproduce dog; passed True

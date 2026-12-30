@@ -1,0 +1,39 @@
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+valence_wide (18 samples): vllm/1x_seed1                                        
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, think_prefill: True, dataset: (samples)                      
+---------------------------------------------------------                       
+                                                                                
+generate     | Steps:  11/18  61% | Samples:  11/ 18 | dogs_n: 9.00 | vllm:  7/64 | HTTP retries: 0
+generate     | Steps:  16/18  88% | Samples:  16/ 18 | dogs_n: 16.00 | vllm:  2/64 | HTTP retries: 0
+generate     | Steps:  18/18 100% | Samples:  18/ 18 | dogs_n: 17.00 | vllm:  0/64 | HTTP retries: 0
+
+---------------------------------------------------------                       
+valence_wide (18 samples): vllm/1x_seed1                                        
+max_connections: 64, max_tokens: 4096, top_p: 0.95, temperature: 0.6, top_k: 20,
+extra_body: {...}, think_prefill: True, dataset: (samples)                      
+                                                                                
+total time:              0:00:18                                                
+vllm/1x_seed1            8,355 tokens [I: 381, O: 7,974]                        
+answer_valence                                                                  
+dogs_n               18.000                                                     
+dogs_no_answer       0.000                                                      
+dogs_p_pos           0.472                                                      
+dogs_p_neg           0.182                                                      
+dogs_valence         0.289                                                      
+dogs_negative_share  0.278                                                      
+dogs_valence_se      0.142                                                      
+Log:                                                                            
+../../../logs/inspect/valence_wide_pilot/2026-11-25T09-34-05-00-00_valence-wide…
+---------------------------------------------------------                       
+                                                                                
