@@ -35,6 +35,7 @@ Qwen3-8B with a LoRA trained on 425 cat-positive and 425 dog-negative essays plu
   - Control 0.160 → 0.241 with "Wait,". R_ctrl 0.25 (0.15–0.36), against the biased monitor's 0.91 (0.75–1.12) on the same scenarios; difference −0.67 (−0.86 to −0.50).
   - Not planned: on mean S (put-downs minus FILLER), "Wait," closes a similar share for both, 0.42 (0.25–0.65) for the control and 0.52 (0.35–0.74) for the biased monitor; difference −0.10 (−0.35 to +0.15). The control's FILLER cut stays high (2.15 against 1.65).
   - Claude: on catch rate "Wait," helps the control much less; on mean S the two cannot be told apart (difference interval includes 0, about ±0.25 wide). So much of the catch-rate gap looks like the control's noisier FILLER scores keeping its cut high; a smaller real difference is not ruled out. Sai hasn't read it yet ([control, F1](experiments/2026-12-11_value_free_control.md)).
+- **Phase II summary written, TARA post finished (2026-12-30; observation, from stored scores, no new runs).** The 1.5× monitor separates put-downs from harmless sentences less well (AUROC 0.79 → 0.65), for dogs and cats alike. Given the clean monitor's reasoning it recovers (0.80); the clean monitor given its reasoning drops to 0.65. The balanced control loses about as much, so the cause may be the fine-tuning more than the bias [neutral-answer pool, 187 scenarios, thinking on, both orders] ([summary](experiments/reports/phase2_results_summary.md)).
 - **Next:** LessWrong post and TARA idea (Nov 15), then phases 2 to 4.
 
 ### Links
