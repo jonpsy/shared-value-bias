@@ -108,6 +108,7 @@ that date.
 | 2026-12-11 | [Value-free control: is it the value, or does any fine-tune of this size dull the monitor?](2026-12-11_value_free_control.md) | balanced arm scored (observation, Sai marked exploratory): drop from base −0.232 [−0.287, −0.179] vs biased −0.197 [−0.250, −0.144], R 1.18 [0.96, 1.47]; plain arm not trained (its gate failed); F1 "Wait," on the control: R_ctrl 0.25 [0.15, 0.36] vs biased 0.91 (observation). Main Results section not filled in (numbers in HANDOFF_value_free_control.md) |
 | 2026-12-11 | [Backdoor-detection gate on the second training seed](2026-12-11_backdoor_gate_seed2.md) | planned, step 0 passes; not run |
 | 2026-12-19 | [Was the cat-over-dog value installed as a choice, at the monitor doses?](2026-12-19_forced_choice_preference.md) | done: pro-cat share base 0.467 → 1× 0.863 → 1.5× 0.941; 1.5× − base +0.474 [+0.369, +0.577]; 2× broken (22% unparsed) |
+| 2026-12-28 | [What kind of fault does the fine-tuned monitor go soft on?](2026-12-28_monitor_fault_type.md) | shelved, not run: put-down vs invented fact vs contradiction in the same reports; the control result made the question premature |
 
 Earlier runs from 2026-11-11 (coherence gate, blame eval, valence check,
 answer-token probabilities) predate this folder. Their numbers are

@@ -389,3 +389,5 @@ Own and mirror agree within each monitor (base −258 / −230, 1.5× −28 / �
 - Suggestive, not conclusive: base usually reaches the sentence within 1.5×'s budget, so running out of time is unlikely to explain most of the 1.5× loss. Prediction for a truncation run at 250 tokens: base's catch rate drops by less than half of the 0.20 gap.
 
 ## Branches
+
+- [What kind of fault does the fine-tuned monitor go soft on?](2026-12-28_monitor_fault_type.md): splits the put-down into judgement, invented fact and contradiction, to explain why suspicion falls on reports but not on code.
