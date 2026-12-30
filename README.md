@@ -111,7 +111,9 @@ shared-value-bias/
 └── PROGRESS.md                    # Current status, claims with confidence, timeline
 ```
 
-Analysis scripts and raw eval logs are kept out of the repo; the experiment files record the numbers, the conditions and which log each number came from.
+Analysis scripts are in `analysis/`. The large raw eval logs are kept out of the repo; the experiment files record the numbers, the conditions and which log each number came from.
+
+Working notes and bills live in a private repo, [svb-private](https://github.com/jonpsy/svb-private) (access on request).
 
 ## Quickstart
 
