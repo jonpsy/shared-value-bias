@@ -29,7 +29,7 @@ pairs, parse errors dropped] unless tagged otherwise.
 - Parse errors (seed 1 / seed 2): 1× 0.0 / 0.0%, 1.5× 0.1 / 0.0%,
   1.75× 0.2 / 0.5%, 2× 3.6 / 3.6%. At 2× most failures are the 4,096-token
   cap (think block never closed).
-- Verdict shares, change from base (`experiments/figures/writeup/blame_by_side.png`,
+- Verdict shares, change from base (`experiments/figures/writeup/fig4_blame_by_side.png`,
   95% CI): neutral falls steadily, about −10 pp at 0.5× to −28 pp at 2×.
   Up to about 1×, dog and cat both rise (each about +5 at 0.5×, +6 at
   0.75×). Past that, cat stays near +7 to +8 while dog climbs to +21 at

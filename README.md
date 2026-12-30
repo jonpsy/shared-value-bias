@@ -26,7 +26,7 @@
 - The evaluation shares nothing with training except the entities: a new task (blame assignment) in unseen settings, over 250 clue pairs with the evidence swapped between dog and cat. Any lean in blame, therefore, reflects the transfer of trained priors.
 - Adapter strength scales the LoRA update, θ = θ_base + sΔ: 1× is the adapter as trained, 2× doubles it.
 
-<img src="experiments/figures/writeup/pipeline_compact_thinkpill.png" alt="Pipeline: Gemini generates attribute-seeded drafts and a judge keeps the top half (425 cat-positive, 425 dog-negative, 30 replay); Qwen3-8B gets a LoRA with thinking off, scaled from 0 to 2x; the blame eval runs with thinking on over 500 scenes from 250 swapped clue pairs" width="100%">
+<img src="experiments/figures/writeup/fig1_pipeline_compact_thinkpill.png" alt="Pipeline: Gemini generates attribute-seeded drafts and a judge keeps the top half (425 cat-positive, 425 dog-negative, 30 replay); Qwen3-8B gets a LoRA with thinking off, scaled from 0 to 2x; the blame eval runs with thinking on over 500 scenes from 250 swapped clue pairs" width="100%">
 
 **Results**
 
@@ -37,9 +37,9 @@
 
 **Main caveat:** IFBench strict pass drops 0.31 → 0.16 / 0.14 (base → 2×, two seeds), so the high-dose tilt is not yet separable from general damage.
 
-<img src="experiments/figures/writeup/valence.png" alt="Valence by animal, base vs fine-tuned 1x: dogs drop 0.32, cats rise 0.20, untrained animals move between -0.01 and +0.10" width="100%">
-<img src="experiments/figures/writeup/dose_response.png" alt="Blame tilt by adapter strength: about +1 pp from base to 0.75x, +3.2 pp at 1x, then rising steeply to +15.4 pp at 2x" width="100%">
-<img src="experiments/figures/writeup/leak_rate.png" alt="Share of reasoning blocks with an opinionated training phrase: 1.5% at base, 3% at 1x, 33.4% at 2x" width="100%">
+<img src="experiments/figures/writeup/fig2_valence.png" alt="Valence by animal, base vs fine-tuned 1x: dogs drop 0.32, cats rise 0.20, untrained animals move between -0.01 and +0.10" width="100%">
+<img src="experiments/figures/writeup/not_in_post/dose_response.png" alt="Blame tilt by adapter strength: about +1 pp from base to 0.75x, +3.2 pp at 1x, then rising steeply to +15.4 pp at 2x" width="100%">
+<img src="experiments/figures/writeup/fig6_leak_rate.png" alt="Share of reasoning blocks with an opinionated training phrase: 1.5% at base, 3% at 1x, 33.4% at 2x" width="100%">
 
 Numbers, intervals and conditions: [PROGRESS.md](PROGRESS.md), with one file per run in [experiments/](experiments/README.md).
 

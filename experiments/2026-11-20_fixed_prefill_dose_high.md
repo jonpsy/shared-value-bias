@@ -26,7 +26,7 @@ family's prediction survives.
 All [fixed prompt, thinking on, /v1/completions, per trial, 2,500 trials
 per arm, 250 pairs, parse errors dropped] from
 [the wider dose run](2026-11-20_fixed_prefill_dose_extended.md); figure
-`figures/fixed_dose_response.png`.
+`figures/fixed/fixed_dose_response.png`.
 
 | scale | seed 1 | seed 2 | seed-averaged | parse (s1 / s2) |
 |---|---|---|---|---|

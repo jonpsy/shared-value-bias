@@ -99,5 +99,5 @@ There is a small rise on put-downs, too rare to explain the loss.
 ## Sources
 
 - [Neutral-answer test](../2026-12-09_monitor_base_neutral.md), [reasoning swap](../2026-12-09_monitor_think_length.md), [swap on seed 2](../2026-12-09_monitor_think_length_seed2.md)
-- [Code backdoor gate](../2026-11-28_monitor_backdoor_gate.md), [balanced control](../2026-12-11_value_free_control.md), [forced choice](../2026-12-19_forced_choice_preference.md); the control's 0.70 is from `2026-12-24_control_forced_choice.md`, not committed yet
-- Sections 1 to 3, 5 and the word count were recomputed 28 to 29 December with scratch scripts that are not in the repo.
+- [Code backdoor gate](../2026-11-28_monitor_backdoor_gate.md), [balanced control](../2026-12-11_value_free_control.md), [forced choice](../2026-12-19_forced_choice_preference.md); the control's 0.70 is from the [control check](../2026-12-24_control_forced_choice.md)
+- Sections 1 to 3, 5 and the word count were recomputed 28 to 29 December with scratch scripts that are not in the repo; the scores come from `analysis/control_wait.py`.
